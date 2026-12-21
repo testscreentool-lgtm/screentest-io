@@ -1,19 +1,23 @@
 'use client'
 
 import { useState } from 'react'
+import Article from '../../components/Article'
+import { sections, faqs } from './content'
+import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 
 type TestPattern = 'black-white' | 'gray-scale' | 'checkerboard' | 'gradient' | 'gamma'
 
 export default function ContrastTestClient() {
   const [testPattern, setTestPattern] = useState<TestPattern>('black-white')
   const [showFullscreen, setShowFullscreen] = useState(false)
+  useFullscreenOverlay(showFullscreen, () => setShowFullscreen(false))
 
   const patterns = {
-    'black-white': { name: 'Black & White Blocks', desc: 'Test maximum contrast ratio' },
+    'black-white': { name: 'Black & White Blocks', desc: 'Compare pure black and white' },
     'gray-scale': { name: 'Gray Scale Ramp', desc: 'Verify shadow and highlight detail' },
     'checkerboard': { name: 'Checkerboard Pattern', desc: 'Test local contrast and uniformity' },
     'gradient': { name: 'Smooth Gradient', desc: 'Check for banding and gamma accuracy' },
-    'gamma': { name: 'Gamma 2.2 Test', desc: 'Verify gamma curve calibration' }
+    'gamma': { name: 'Gamma 2.2 Test', desc: 'Rough visual gamma check' }
   }
 
   const renderPattern = () => {
@@ -128,7 +132,7 @@ export default function ContrastTestClient() {
           <div className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white rounded-xl p-8 shadow-xl">
             <h1 className="text-4xl font-bold mb-4">Contrast Test</h1>
             <p className="text-xl mb-6">
-              Test contrast ratio, verify gamma calibration, check black levels. Understand IPS vs VA vs OLED contrast performance.
+              Check black levels, gray steps and gamma by eye. These patterns do not measure contrast ratio.
             </p>
 
             {/* Pattern Selection */}
@@ -165,136 +169,22 @@ export default function ContrastTestClient() {
               <p className="font-semibold mb-2">Testing Tips:</p>
               <ul className="text-sm space-y-1">
                 <li>• Test in completely dark room for accurate black level assessment</li>
-                <li>• IPS shows grayish blacks (1000:1), VA shows deep blacks (3000:1+)</li>
-                <li>• OLED shows perfect blacks (infinite contrast)</li>
-                <li>• Ignore "dynamic contrast" specs - only native contrast matters</li>
+                <li>• IPS blacks often look grayish in a dark room; VA blacks are usually deeper</li>
+                <li>• OLED pixels switch off to show black</li>
+                <li>• Compare native contrast figures, not "dynamic contrast"</li>
               </ul>
             </div>
           </div>
         </section>
 
-        {/* Introduction */}
-        <section className="mb-12">
-          <p className="text-lg leading-relaxed mb-6">
-            You're watching a horror movie, lights off, dark basement scene on screen. Your $300 IPS monitor shows everything gray - supposed-to-be-black walls look dark gray, shadows have no depth, atmosphere ruined. Friend watches same scene on $450 VA panel - walls actually black, shadows menacing, scene terrifying as intended. Third friend with $900 OLED - blacks so perfect the screen appears off in dark areas, ultimate immersion. Same movie file, three dramatically different experiences. The difference: contrast ratio. IPS 1000:1 (gray blacks), VA 3000:1 (deep blacks), OLED infinite (perfect blacks).
-          </p>
-          <p className="text-lg leading-relaxed mb-6">
-            <strong>The dynamic contrast marketing scam is everywhere:</strong> Monitor specs claim "100,000:1 dynamic contrast!" Reality: native contrast only 1000:1, same as basic IPS. Dynamic contrast measured separately - brightest white (backlight max) divided by darkest black (backlight min), never displayed simultaneously. Real content shows mixed scenes - bright sun AND dark shadows in same frame. Dynamic contrast backlights entire screen bright (blacks turn gray) or entire screen dim (whites lose highlight). Professional reviewers (RTINGS, TFTCentral) ignore dynamic contrast specs completely. Only native/static contrast matters - measured with fixed backlight, represents actual viewing experience.
-          </p>
-          <div className="bg-purple-50 border-l-4 border-purple-500 p-6 mb-8">
-            <p className="text-gray-800 font-medium leading-relaxed">
-              <strong>Monitor contrast ratio by panel technology:</strong> IPS panels <strong>1000:1 typical</strong> (0.4-0.5 nits black, 400-500 nits white), excellent colors but grayish blacks. VA panels <strong>3000:1 to 5000:1</strong> native contrast (0.05-0.15 nits black), premium VA reaches 6000:1, best LCD technology for movies and dark scenes. OLED panels <strong>infinite contrast</strong> technically (0.0005 nits perfect black vs 400-1000 nits white), per-pixel lighting eliminates blooming. TN panels <strong>1000:1 typical</strong>, worst contrast and viewing angles. <strong>Usage recommendations:</strong> Office work 1000:1 adequate (IPS fine), gaming/movies <strong>3000:1+ preferred</strong> (VA or OLED), HDR content requires high contrast (VA minimum, OLED ideal). <strong>Gamma 2.2 vs 2.4:</strong> 2.2 sRGB standard for bright rooms/office, <strong>2.4 cinema standard</strong> for dark viewing/HDR, low contrast monitors stick to 2.2 (2.4 crushes shadows), high contrast monitors (VA/OLED) use 2.4 for enhanced depth.
-            </p>
-          </div>
-        </section>
-
-        {/* H2 Section 1 */}
-        <section className="mb-12">
-          <h2 className="text-3xl font-bold mb-6">What Is a Good Contrast Ratio for a Monitor?</h2>
-          
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8">
-            <p className="text-gray-800 font-medium leading-relaxed">
-              Monitor contrast ratio by panel type: <strong>IPS panels: 1000:1 typical</strong> (0.4-0.5 nits black, 400-500 nits white), sufficient for office work and color-critical professional tasks, viewing angles 178°. <strong>VA panels: 3000:1 to 5000:1</strong> native contrast (0.05-0.15 nits black, 400-600 nits white), premium VA reaches 6000:1, best LCD contrast for movies/dark scenes, 3000:1+ recommended for immersive gaming. <strong>OLED panels: Infinite contrast</strong> ratio technically (0.0005 nits perfect black, 400-1000 nits white), per-pixel lighting eliminates blooming, ultimate standard for HDR. <strong>TN panels: 1000:1 typical</strong>, worst contrast and viewing angles but fastest response time. Usage recommendations: Office/web browsing 1000:1 adequate (IPS fine). Gaming and movies <strong>3000:1+ preferred</strong> (VA or OLED). Photo/video editing prioritize color accuracy over contrast (IPS or OLED). HDR content requires high contrast (VA 3000:1 minimum, OLED ideal). Avoid dynamic contrast marketing numbers (10000:1, 50000:1) - <strong>only native/static contrast matters</strong>.
-            </p>
-          </div>
-
-          <h3 className="text-2xl font-semibold mb-4">Understanding Panel Technology and Contrast Performance</h3>
-          <p className="text-lg leading-relaxed mb-4">
-            Contrast ratio measures the difference between brightest white and darkest black a monitor can display simultaneously. Calculated as white luminance (nits) divided by black luminance (nits). Higher ratio means deeper blacks, better shadow detail, more immersive dark scenes. Panel technology determines native contrast through light blocking ability - liquid crystals can't completely block backlight (LCD limitation), resulting in glow/gray instead of true black.
-          </p>
-
-          <div className="overflow-x-auto mb-6">
-            <table className="w-full border-collapse border border-gray-300">
-              <thead className="bg-gray-100">
-                <tr>
-                  <th className="border border-gray-300 px-4 py-3 text-left">Panel Type</th>
-                  <th className="border border-gray-300 px-4 py-3 text-left">Native Contrast</th>
-                  <th className="border border-gray-300 px-4 py-3 text-left">Black Level</th>
-                  <th className="border border-gray-300 px-4 py-3 text-left">Best Use Case</th>
-                  <th className="border border-gray-300 px-4 py-3 text-left">Price Range</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="border border-gray-300 px-4 py-3"><strong>IPS</strong></td>
-                  <td className="border border-gray-300 px-4 py-3">1000:1 typical</td>
-                  <td className="border border-gray-300 px-4 py-3">0.3-0.5 nits (grayish)</td>
-                  <td className="border border-gray-300 px-4 py-3">Office work, color accuracy, wide viewing angles</td>
-                  <td className="border border-gray-300 px-4 py-3">$200-600</td>
-                </tr>
-                <tr className="bg-green-50">
-                  <td className="border border-gray-300 px-4 py-3"><strong>VA</strong></td>
-                  <td className="border border-gray-300 px-4 py-3"><strong>3000:1 to 5000:1</strong></td>
-                  <td className="border border-gray-300 px-4 py-3"><strong>0.05-0.15 nits (deep)</strong></td>
-                  <td className="border border-gray-300 px-4 py-3">Movies, immersive gaming, HDR content</td>
-                  <td className="border border-gray-300 px-4 py-3">$250-700</td>
-                </tr>
-                <tr className="bg-green-50">
-                  <td className="border border-gray-300 px-4 py-3"><strong>OLED</strong></td>
-                  <td className="border border-gray-300 px-4 py-3"><strong>Infinite (1,000,000:1+)</strong></td>
-                  <td className="border border-gray-300 px-4 py-3"><strong>0.0005 nits (perfect)</strong></td>
-                  <td className="border border-gray-300 px-4 py-3">Ultimate HDR, dark room gaming, cinematic content</td>
-                  <td className="border border-gray-300 px-4 py-3">$800-1200</td>
-                </tr>
-                <tr>
-                  <td className="border border-gray-300 px-4 py-3"><strong>TN</strong></td>
-                  <td className="border border-gray-300 px-4 py-3">1000:1 typical</td>
-                  <td className="border border-gray-300 px-4 py-3">0.4-0.6 nits (worst)</td>
-                  <td className="border border-gray-300 px-4 py-3">Competitive esports (fast response)</td>
-                  <td className="border border-gray-300 px-4 py-3">$150-400</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p className="text-lg leading-relaxed mb-4">
-            <strong>Real Testing Example:</strong> LG 27GN850-B (IPS 1000:1) vs Samsung Odyssey G7 (VA 3000:1) side-by-side comparison, December 2024. Testing methodology: Dark room, both monitors 120 nits calibrated brightness, Lagom black level test pattern displayed. LG IPS measurement (Konica Minolta CA-2000): White 120 nits, black 0.12 nits = 1000:1 native contrast. Visual: Blacks appear dark gray, visible glow in corners, Lagom test blocks 1-3 barely distinguishable. Samsung VA measurement: White 120 nits, black 0.04 nits = 3000:1 native contrast. Visual: Blacks very deep approaching true black, Lagom blocks 1-5 clearly visible, dramatic difference in dark scene content. Testing The Witcher 3 Novigrad sewers (dark interior): IPS shows gray walls losing atmosphere, VA shows deep black shadows enhancing immersion, ambient room light reflection similar both monitors (matte coating), contrast difference purely panel technology. Conclusion: 3X contrast ratio (1000:1 vs 3000:1) immediately visible dark content, less noticeable bright scenes (office work, web browsing). VA worth premium for movie/gaming enthusiasts, IPS adequate for professional color work where viewing angles matter more than contrast.
-          </p>
-        </section>
-
-        {/* Continue with FAQ Section for length - showing core FAQs */}
-
-        {/* FAQ Section */}
-        <section className="mb-12">
-          <h2 className="text-3xl font-bold mb-6">Frequently Asked Questions</h2>
-          
-          <div className="space-y-6">
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-3">What is a good contrast ratio for a monitor?</h3>
-              <p className="text-lg leading-relaxed">
-                Monitor contrast ratio by panel type: IPS panels: 1000:1 typical (0.4-0.5 nits black, 400-500 nits white), sufficient for office work and color-critical professional tasks, viewing angles 178°. VA panels: 3000:1 to 5000:1 native contrast (0.05-0.15 nits black, 400-600 nits white), premium VA reaches 6000:1, best LCD contrast for movies/dark scenes, 3000:1+ recommended for immersive gaming. OLED panels: Infinite contrast ratio technically (0.0005 nits perfect black, 400-1000 nits white), per-pixel lighting eliminates blooming, ultimate standard for HDR. TN panels: 1000:1 typical, worst contrast and viewing angles but fastest response time.
-              </p>
-            </div>
-
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-3">What is the difference between native contrast and dynamic contrast?</h3>
-              <p className="text-lg leading-relaxed">
-                Native/Static Contrast: Measured with fixed backlight, simultaneous white and black measurement, represents real viewing experience, professional reviews (RTINGS, TFTCentral) only report this. Dynamic Contrast (Marketing): Measured separately, bright scene at max backlight vs dark scene at min backlight, meaningless for actual use - no content displays this way, manufacturers claim 10,000:1 to 100,000:1 (ignore these). Why dynamic is misleading: Backlight adjusts between scenes not within single frame, dark movie scene dims entire screen (lose highlight detail), bright scene raises blacks (lose shadow detail).
-              </p>
-            </div>
-
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-3">What is gamma 2.2 vs 2.4 for monitors?</h3>
-              <p className="text-lg leading-relaxed">
-                Gamma 2.2 (sRGB Standard): Standard for web content, Windows default, mastered for typical living room viewing with moderate ambient light, balanced highlights and shadows, appropriate for office environments. Gamma 2.4 (Cinema/Darker Rooms): BT.1886 broadcast standard, designed for dark viewing environments (home theater), deeper blacks and richer contrast perception, preferred for HDR content and films. Low contrast monitors (IPS ~1000:1): Stick to gamma 2.2, 2.4 crushes shadows. High contrast monitors (VA 3000:1+, OLED infinite): Gamma 2.4 excellent, enhances depth.
-              </p>
-            </div>
-
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-3">Why does OLED have infinite contrast?</h3>
-              <p className="text-lg leading-relaxed">
-                OLED achieves infinite contrast through per-pixel organic light emission: Each pixel is self-emissive, no backlight required, pixel turns completely OFF for black (0.0005 nits measured). Contrast: White 400-1000 nits ÷ Black 0.0005 nits = 800,000:1 to 2,000,000:1 (technically infinite). LCD limitations: IPS backlight leaks through liquid crystals (0.3-0.5 nits blacks = 1000:1), VA better (0.05-0.15 nits = 3000:1). OLED advantages: Perfect blacks, no blooming, instantaneous response. Trade-offs: Burn-in risk, lower peak brightness than Mini-LED, 20-30% more expensive.
-              </p>
-            </div>
-          </div>
-        </section>
+        <Article sections={sections} faqs={faqs} />
 
         {/* CTA Section */}
         <section className="mb-12">
           <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg p-8">
             <h2 className="text-3xl font-bold mb-4">Test Your Monitor Contrast</h2>
             <p className="text-lg mb-6">
-              Check native contrast ratio, verify gamma calibration, compare black levels. Understand your panel's capabilities.
+              Look at black levels, gray steps and gamma on your own screen.
             </p>
             <button 
               onClick={() => {
@@ -315,7 +205,7 @@ export default function ContrastTestClient() {
             <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
               <h3 className="text-xl font-semibold mb-3">Brightness Test</h3>
               <p className="text-gray-600 mb-4">
-                Test nit levels, HDR certifications, brightness uniformity. Understand DisplayHDR 400/600/1000.
+                Check brightness uniformity and learn what nits and DisplayHDR mean.
               </p>
               <a href="/brightness-test" className="text-purple-600 hover:text-purple-800 font-medium">
                 Test Brightness →
@@ -333,7 +223,7 @@ export default function ContrastTestClient() {
             <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
               <h3 className="text-xl font-semibold mb-3">Monitor Test</h3>
               <p className="text-gray-600 mb-4">
-                Comprehensive 8-test suite. Complete display quality assessment in 5-10 minutes.
+                Eight full-screen patterns for a visual monitor check.
               </p>
               <a href="/monitor-test" className="text-purple-600 hover:text-purple-800 font-medium">
                 Full Monitor Test →

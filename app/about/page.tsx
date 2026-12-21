@@ -1,11 +1,6 @@
 import Link from 'next/link'
-export const metadata = {
-  title: "About ScreenTest.io – Free Monitor & Display Testing Tools",
-  description: "Learn about ScreenTest.io. Free professional-grade monitor and display testing tools for gamers, designers, and everyday users.",
-  alternates: {
-    canonical: "https://screentest.io/about",
-  },
-};
+import { pageMeta } from '../../components/pageMeta'
+export const metadata = pageMeta('/about', "About ScreenTest.io – Free Monitor & Display Testing Tools", "Who runs ScreenTest.io, how the display tests work, what they can and cannot tell you, and how to reach us.")
 export default function About() {
   return (
     <div className="min-h-screen bg-gray-50">
@@ -14,15 +9,15 @@ export default function About() {
         
         <div className="prose prose-lg max-w-none space-y-6">
           <p className="text-xl text-gray-600 leading-relaxed">
-            ScreenTest.io provides free, professional-grade display testing tools for everyone. 
+            ScreenTest.io provides free display testing tools that run in your browser. 
             Whether you're a designer, gamer, tech professional, or just want to ensure your monitor 
-            is working perfectly, our comprehensive suite of tools helps you test and optimize your display.
+            is working perfectly, the tools help you check your display by eye.
           </p>
 
           <div className="bg-white rounded-xl p-8 shadow-sm my-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Mission</h2>
             <p className="text-gray-600 leading-relaxed">
-              Make professional display testing accessible to everyone, completely free, with no downloads 
+              Make display testing accessible to everyone, completely free, with no downloads 
               or signups required. We believe everyone deserves tools to verify their display quality and 
               detect issues early.
             </p>
@@ -33,7 +28,7 @@ export default function About() {
             <ul className="space-y-3 text-gray-600">
               <li className="flex items-start">
                 <span className="text-blue-600 mr-2">✓</span>
-                <span><strong>12 Professional Tools:</strong> From dead pixel detection to burn-in prevention</span>
+                <span><strong>Display tools:</strong> From dead pixel checks to burn-in prevention</span>
               </li>
               <li className="flex items-start">
                 <span className="text-blue-600 mr-2">✓</span>
@@ -49,9 +44,21 @@ export default function About() {
               </li>
               <li className="flex items-start">
                 <span className="text-blue-600 mr-2">✓</span>
-                <span><strong>Privacy First:</strong> No tracking, no data collection, no accounts</span>
+                <span><strong>Privacy:</strong> No accounts, and no advertising or analytics scripts on the pages</span>
               </li>
             </ul>
+          </div>
+
+          <div className="bg-white rounded-xl p-8 shadow-sm my-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">How the Tests Work and Their Limits</h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Most tools show colors, patterns or motion full screen, and you judge the result with your own eyes.
+              The refresh rate and resolution tools report estimates based on values your browser provides.
+            </p>
+            <p className="text-gray-600 leading-relaxed">
+              A web page cannot measure brightness in nits, color accuracy, contrast ratio or pixel response time.
+              Those need dedicated measuring equipment.
+            </p>
           </div>
 
           <div className="bg-blue-50 rounded-xl p-8 my-8">

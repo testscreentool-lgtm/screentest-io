@@ -1,3 +1,6 @@
+import { pageMeta } from '../../components/pageMeta'
+export const metadata = pageMeta('/terms', "Terms of Service", "Terms for using the free ScreenTest.io display testing tools, including health and safety notes.")
+
 export default function Terms() {
   return (
     <div className="min-h-screen bg-gray-50">

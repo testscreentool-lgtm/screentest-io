@@ -1,0 +1,42 @@
+import type { Faq, Section } from '../../components/Article'
+
+export const sections: Section[] = [
+  {
+    h: 'What Is a Stuck Pixel?',
+    p: [
+      'Each pixel is made of red, green and blue sub-pixels. A stuck pixel has one or more sub-pixels that stay lit, so you see a small coloured or white dot that does not change with the picture.',
+      'It differs from a dead pixel, which stays dark.',
+    ],
+  },
+  {
+    h: 'How to Find a Stuck Pixel',
+    list: [
+      'Clean the screen so that dust is not mistaken for a fault.',
+      'Start the test. It begins on black, where lit dots are easiest to see.',
+      'Move through red, green, blue and white, scanning the screen in rows each time.',
+      'Note where the dot is and which colours it shows up against.',
+    ],
+  },
+  {
+    h: 'Stuck Pixel or Dead Pixel?',
+    table: {
+      head: ['What you see', 'Likely cause', 'What to try'],
+      rows: [
+        ['Red, green or blue dot on black', 'Stuck sub-pixel', 'Pixel fixer, or check the warranty'],
+        ['White dot on black', 'Hot pixel', 'Check the warranty'],
+        ['Dark dot on white and other bright colours', 'Dead pixel', 'Check the warranty; software is unlikely to help'],
+        ['Speck that disappears when wiped', 'Dust or dirt', 'Clean the screen'],
+      ],
+    },
+    after: [
+      'A stuck pixel sometimes recovers on its own or after rapid colour cycling. There is no guarantee. The pixel fixer uses flashing light, so read its warning before you start it.',
+    ],
+  },
+]
+
+export const faqs: Faq[] = [
+  ['How do I check for a stuck pixel?', 'Show black, red, green, blue and white in full screen and look for a dot that stays the same colour when the background changes.'],
+  ['Can a stuck pixel be fixed?', 'Sometimes it recovers, with or without colour cycling software. There is no guaranteed method.'],
+  ['Should I press on a stuck pixel?', 'We do not recommend it. Pressure can damage the panel and may void the warranty.'],
+  ['Is a stuck pixel covered by warranty?', 'It depends on the manufacturer and model. Check the pixel policy and the seller’s return period.'],
+]

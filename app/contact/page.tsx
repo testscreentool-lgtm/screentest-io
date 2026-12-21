@@ -1,10 +1,5 @@
-export const metadata = {
-  title: "Contact ScreenTest.io – Support & Feedback",
-  description: "Get in touch with ScreenTest.io for feedback, questions, or support regarding our free display testing tools.",
-  alternates: {
-    canonical: "https://screentest.io/contact",
-  },
-};
+import { pageMeta } from '../../components/pageMeta'
+export const metadata = pageMeta('/contact', "Contact ScreenTest.io – Support & Feedback", "Contact ScreenTest.io with feedback, bug reports or questions about the free screen testing tools.")
 
 export default function Contact() {
   return (

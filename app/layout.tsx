@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    'Professional display testing suite with free online tools. Test for dead pixels, backlight bleeding, color accuracy, brightness, and more.',
+    "Free online screen tests for monitors, phones and TVs: dead pixel, black, white, color, refresh rate and more. No download.",
 
   keywords: [
     'screen test',
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     siteName: 'ScreenTest',
     title: 'ScreenTest - Free Professional Display Testing Tools',
     description:
-      'Professional display testing suite with free tools. Test for dead pixels, backlight bleeding, and more.',
+      "Free online screen tests for monitors, phones and TVs: dead pixel, black, white, color, refresh rate and more. No download.",
     images: [
       {
         url: '/og-image.png',
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'ScreenTest - Display Testing Tools',
     description:
-      'Free online tools for professional display testing. Test dead pixels, calibrate monitors, and optimize screen quality.',
+      'Free online tools for professional display testing. Check for dead pixels, tint and other display faults.',
     images: ['/og-image.png'],
   },
 }
@@ -114,7 +114,7 @@ const schemaGraph = {
       url: "https://screentest.io/",
       logo: "https://screentest.io/favicon.svg",
       description:
-        "Professional display testing tools for monitors, TVs, and mobile devices.",
+        "Free browser-based display testing tools for monitors, TVs, and mobile devices.",
       // sameAs removed: no verified social profiles exist yet
     },
     {

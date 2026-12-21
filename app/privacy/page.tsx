@@ -1,109 +1,67 @@
+import { pageMeta } from '../../components/pageMeta'
+export const metadata = pageMeta('/privacy', "Privacy Policy", "What ScreenTest.io collects, which services it uses and the choices you have.")
+
 export default function Privacy() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h1 className="text-5xl font-bold text-gray-900 mb-6">Privacy Policy</h1>
-        <p className="text-gray-600 mb-8">Last updated: January 2026</p>
+        <p className="text-gray-600 mb-8">Last updated: December 2026</p>
         
         <div className="prose prose-lg max-w-none space-y-8 bg-white rounded-2xl shadow-lg p-8">
           <section>
-            <h2 className="text-2xl font-bold text-gray-900">Our Commitment to Privacy</h2>
+            <h2 className="text-2xl font-bold text-gray-900">Summary</h2>
             <p className="text-gray-600">
-              ScreenTest.io is committed to protecting your privacy. We believe in transparency and 
-              your right to control your personal information.
+              ScreenTest.io has no accounts, and its pages contain no advertising or analytics scripts. The screen tests run in your browser.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900">Information We Collect</h2>
+            <h2 className="text-2xl font-bold text-gray-900">What the Screen Tests Process</h2>
             <p className="text-gray-600">
-              <strong>Short answer: Very little.</strong>
-            </p>
-            <ul className="list-disc pl-6 text-gray-600 space-y-2">
-              <li><strong>No Personal Information:</strong> We do not collect names, emails, or personal data</li>
-              <li><strong>No Accounts:</strong> We don't require signups or logins</li>
-              <li><strong>No Tracking:</strong> We don't track your browsing across other websites</li>
-              <li><strong>Anonymous Analytics:</strong> We may collect anonymous usage statistics (page views, tool usage) to improve our service</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900">How We Use Information</h2>
-            <p className="text-gray-600">
-              Any anonymous data we collect is used solely to:
-            </p>
-            <ul className="list-disc pl-6 text-gray-600 space-y-2">
-              <li>Improve our tools and services</li>
-              <li>Understand which tools are most popular</li>
-              <li>Fix bugs and technical issues</li>
-              <li>Optimize website performance</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900">Cookies</h2>
-            <p className="text-gray-600">
-              We use minimal cookies only for:
-            </p>
-            <ul className="list-disc pl-6 text-gray-600 space-y-2">
-              <li>Basic website functionality</li>
-              <li>Anonymous analytics (if Google Analytics is enabled)</li>
-            </ul>
-            <p className="text-gray-600 mt-2">
-              We do not use cookies for advertising or tracking purposes.
+              The tools read values your browser provides, such as screen size, pixel ratio and frame timing, to show results on your device. The site code does not send them to us or store them.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900">Third-Party Services</h2>
+            <h2 className="text-2xl font-bold text-gray-900">Cookies and Browser Storage</h2>
             <p className="text-gray-600">
-              We may use third-party services for:
-            </p>
-            <ul className="list-disc pl-6 text-gray-600 space-y-2">
-              <li><strong>Hosting:</strong> Vercel (secure, privacy-focused hosting)</li>
-              <li><strong>Analytics:</strong> Google Analytics (anonymous data only)</li>
-            </ul>
-            <p className="text-gray-600 mt-2">
-              These services have their own privacy policies. We choose providers that respect user privacy.
+              The site code does not set cookies or use local or session storage.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900">Data Security</h2>
+            <h2 className="text-2xl font-bold text-gray-900">Hosting</h2>
             <p className="text-gray-600">
-              All connections to ScreenTest.io are encrypted via HTTPS. We implement industry-standard 
-              security measures to protect any data collected.
+              The site is hosted by Vercel. As with any web host, requests to the site are processed by its servers, which involves technical data such as your IP address, browser type, the page requested and the time. Vercel handles this under its own privacy policy.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900">Children's Privacy</h2>
+            <h2 className="text-2xl font-bold text-gray-900">Fonts</h2>
             <p className="text-gray-600">
-              Our services are safe for all ages. We do not knowingly collect personal information 
-              from children under 13.
+              Fonts are served from this site, so loading a page does not request fonts from a third party.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900">Your Rights</h2>
+            <h2 className="text-2xl font-bold text-gray-900">If You Contact Us</h2>
             <p className="text-gray-600">
-              Since we don't collect personal information, there's no personal data to request, modify, or delete. 
-              You can use our tools completely anonymously.
+              If you email us, we receive your email address and whatever you include in the message, and use it to reply.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-gray-900">Changes to This Policy</h2>
             <p className="text-gray-600">
-              We may update this privacy policy from time to time. Changes will be posted on this page 
-              with an updated revision date.
+              If we add analytics or any other service that handles visitor data, we will update this page first.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-gray-900">Contact Us</h2>
             <p className="text-gray-600">
-              Questions about our privacy policy? Email us at{' '}
+              Questions about privacy? Email us at{' '}
               <a href="mailto:privacy@screentest.io" className="text-blue-600 hover:underline font-semibold">
                 privacy@screentest.io
               </a>

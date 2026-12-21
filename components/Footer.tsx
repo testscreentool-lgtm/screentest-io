@@ -146,7 +146,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-green-400 mt-0.5">&#10003;</span>
-                <span>13 professional testing tools</span>
+                <span>13 testing tools</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-green-400 mt-0.5">&#10003;</span>
@@ -154,7 +154,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-green-400 mt-0.5">&#10003;</span>
-                <span>Privacy-first: no data collected</span>
+                <span>No ad or analytics scripts</span>
               </li>
             </ul>
           </div>

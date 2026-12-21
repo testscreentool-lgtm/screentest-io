@@ -4,27 +4,9 @@
 
 import Link from 'next/link'
 import { Metadata } from 'next'
+import { pageMeta } from '../../components/pageMeta'
 
-export const metadata: Metadata = {
-  title: 'Display Testing Guides & Articles | Expert Monitor Resources',
-  description: 'Comprehensive guides on display testing, monitor calibration, dead pixel prevention, and choosing the right screen. Expert advice for professionals and enthusiasts.',
-  keywords: ['monitor guides', 'display testing', 'calibration guides', 'dead pixel guide', 'monitor buying guide'],
-  authors: [{ name: 'ScreenTest' }],
-  alternates: { canonical: 'https://screentest.io/guides' },
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: 'Display Testing Guides & Articles | Expert Monitor Resources',
-    description: 'Comprehensive guides on display testing, monitor calibration, dead pixel prevention, and choosing the right screen.',
-    type: 'website',
-    url: 'https://screentest.io/guides',
-    siteName: 'ScreenTest',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Display Testing Guides & Articles | Expert Monitor Resources',
-    description: 'Expert guides on display testing, monitor calibration, and dead pixel prevention.',
-  },
-}
+export const metadata = pageMeta('/guides', "Display Testing Guides & Articles", "Short guides to dead pixels, color, refresh rate and OLED burn-in, each linked to the matching free tool.")
 
 export default function GuidesPage() {
   // P1 FIX: These now link to actual existing tool pages instead of non-existent /guides/* routes
@@ -56,7 +38,7 @@ export default function GuidesPage() {
     {
       title: 'Complete Monitor Testing Suite',
       href: '/monitor-test',
-      description: '8 professional tests in one tool: dead pixels, backlight bleed, colors, gradients, text clarity, and response time.',
+      description: 'Eight visual tests in one tool: pixel colors, backlight bleed, gradients, text clarity and grid.',
       category: 'Testing',
       readTime: '12 min',
       icon: '🖥️'
@@ -64,7 +46,7 @@ export default function GuidesPage() {
     {
       title: 'Refresh Rate: Are You Really at 144Hz?',
       href: '/refresh-rate-test',
-      description: 'Verify your monitor runs at true 144Hz, 240Hz, or 360Hz. 40-60% of users are stuck at 60Hz without knowing it.',
+      description: 'Check whether your 144Hz or 240Hz monitor is actually running at 60Hz.',
       category: 'Gaming',
       readTime: '7 min',
       icon: '⚡'
@@ -72,7 +54,7 @@ export default function GuidesPage() {
     {
       title: 'OLED Burn-in Prevention Guide',
       href: '/burn-in-prevention',
-      description: 'Protect your OLED TV, phone, or monitor from permanent image retention. Free screensaver patterns included.',
+      description: 'Reduce OLED burn-in risk on TVs, phones and monitors. Free screensaver patterns included.',
       category: 'Protection',
       readTime: '6 min',
       icon: '🛡️'
@@ -88,7 +70,7 @@ export default function GuidesPage() {
             Display Testing Guides
           </h1>
           <p className="text-xl text-blue-100">
-            Expert advice on monitor testing, calibration, and choosing the right display
+            Practical help with monitor testing and choosing display settings
           </p>
         </div>
       </section>
@@ -133,7 +115,7 @@ export default function GuidesPage() {
         <div className="mt-12 bg-blue-50 border-2 border-blue-200 rounded-xl p-8 text-center">
           <h3 className="text-xl font-bold text-gray-900 mb-2">More Guides Coming Soon</h3>
           <p className="text-gray-600">
-            We are constantly adding new expert guides on display testing, calibration, and monitor technology.
+            We plan to add more guides on display testing, calibration, and monitor technology.
           </p>
         </div>
       </section>
@@ -176,7 +158,7 @@ export default function GuidesPage() {
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">Test Your Display Now</h2>
           <p className="text-xl text-blue-100 mb-8">
-            Use our free professional tools to test your monitor for defects
+            Use our free tools to check your monitor for defects
           </p>
           <Link
             href="/"

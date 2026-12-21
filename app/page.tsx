@@ -5,9 +5,9 @@ import Link from 'next/link'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Screen Test - 12 Free Display Testing Tools',
+  title: 'Screen Test - 13 Free Display Testing Tools',
   description:
-    'Test monitors, phones & TVs with 12 professional tools including black screen, white screen & dead pixel tests. Find display defects instantly — free, no download.',
+    'Test monitors, phones & TVs with 13 free tools including black screen, white screen & dead pixel tests. Check for display defects. No download.',
 }
 
 export default function HomePage() {
@@ -31,7 +31,7 @@ export default function HomePage() {
     {
       name: 'Dead Pixel Test',
       href: '/dead-pixel-test',
-      description: 'Multi-color test detects over 90% of pixel defects.',
+      description: 'Cycle solid colors to spot dead and stuck pixels.',
       icon: '🔍',
       color: 'from-purple-600 to-indigo-600',
       popular: true,
@@ -47,7 +47,7 @@ export default function HomePage() {
     {
       name: 'Color Test',
       href: '/color-test',
-      description: 'Check RGB color accuracy and gradient performance.',
+      description: 'Check RGB colors for tint and patches by eye.',
       icon: '🎨',
       color: 'from-pink-500 via-purple-500 to-indigo-500',
     },
@@ -62,7 +62,7 @@ export default function HomePage() {
     {
       name: 'Contrast Test',
       href: '/contrast-test',
-      description: 'Evaluate contrast ratio and black level performance.',
+      description: 'Check black levels and gray steps by eye.',
       icon: '◐',
       color: 'from-gray-800 to-gray-900',
     },
@@ -83,21 +83,21 @@ export default function HomePage() {
     {
       name: 'Refresh Rate Test',
       href: '/refresh-rate-test',
-      description: 'Check real refresh rate and motion smoothness.',
+      description: 'Estimate the refresh rate your browser runs at.',
       icon: '⚡',
       color: 'from-violet-500 to-purple-600',
     },
     {
       name: 'Response Time Test',
       href: '/response-time-test',
-      description: 'Measure ghosting and pixel response speed.',
+      description: 'Look for ghosting and motion blur.',
       icon: '⏱️',
       color: 'from-red-500 to-rose-600',
     },
     {
       name: 'Screen Resolution',
       href: '/screen-resolution',
-      description: 'Detect resolution and pixel density automatically.',
+      description: 'See your resolution and calculate pixel density.',
       icon: '📐',
       color: 'from-teal-500 to-cyan-600',
     },

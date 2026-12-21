@@ -17,13 +17,11 @@ export const faqSchema = (faqs: Faq[]) => ({
   })),
 })
 
-const card = 'mb-12 bg-white rounded-xl p-6 md:p-8 shadow-lg'
+const panel = 'mb-6 rounded-2xl border border-brand-line bg-white p-6 md:p-8'
 const h2 = 'text-2xl md:text-3xl font-bold text-gray-900 mb-4'
 const para = 'text-gray-700 leading-relaxed mb-4'
 
-// brand: the 2.0 panel style, for pages already moved to the new design
-export default function Article({ sections, faqs, brand }: { sections: Section[]; faqs: Faq[]; brand?: boolean }) {
-  const panel = brand ? 'mb-6 rounded-2xl border border-brand-line bg-white p-6 md:p-8' : card
+export default function Article({ sections, faqs }: { sections: Section[]; faqs: Faq[] }) {
   return (
     <>
       {sections.map((s) => (

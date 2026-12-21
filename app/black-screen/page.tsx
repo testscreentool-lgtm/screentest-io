@@ -21,25 +21,6 @@ const websiteSchema = {
     "inLanguage": "en-US"
   }
 
-const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://screentest.io"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Black Screen Test",
-        "item": "https://screentest.io/black-screen"
-      }
-    ]
-  }
-
 const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -91,11 +72,6 @@ export default function Page() {
         id="black-screen-schema-1"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        id="black-screen-schema-2"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <script
         id="black-screen-schema-3"

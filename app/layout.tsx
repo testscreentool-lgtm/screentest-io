@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://screentest.io/',
     siteName: 'ScreenTest',
-    title: 'ScreenTest - Free Professional Display Testing Tools',
+    title: 'ScreenTest - Free Display Testing Tools',
     description:
       "Free online screen tests for monitors, phones and TVs: dead pixel, black, white, color, refresh rate and more. No download.",
     images: [
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'ScreenTest - Display Testing Tools',
+        alt: 'ScreenTest: free screen tests for your display',
       },
     ],
   },
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'ScreenTest - Display Testing Tools',
     description:
-      'Free online tools for professional display testing. Check for dead pixels, tint and other display faults.',
+      'Free online display testing tools. Check for dead pixels, tint and other display faults.',
     images: ['/og-image.png'],
   },
 }

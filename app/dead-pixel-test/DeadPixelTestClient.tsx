@@ -1,19 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
-import Article from '../../components/Article'
-import { ToolIcon } from '../../components/tools'
+import ToolPage, { primary } from '../../components/ToolPage'
 import { sections, faqs } from './content'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
-
-const primary = 'min-h-[48px] rounded-[10px] bg-brand-blue px-7 font-semibold text-white hover:brightness-110'
-
-const related = [
-  { href: '/pixel-fixer', name: 'Pixel Fixer', text: 'Try to unstick a stuck pixel (not a dead one) with color cycling. Contains flashing light.' },
-  { href: '/monitor-test', name: 'Monitor Test', text: 'A series of full-screen patterns for checking colors, gray levels and uniformity by eye.' },
-  { href: '/black-screen', name: 'Black Screen Test', text: 'Pure black fullscreen to detect bright stuck pixels, OLED black levels, and backlight bleed.' },
-]
 
 export default function DeadPixelTestClient() {
   const colors = [
@@ -67,7 +57,6 @@ export default function DeadPixelTestClient() {
 
   return (
     <>
-      {/* Schema Markup */}
       {/* Fullscreen Test Tool */}
       {isFullscreen && (
         <div
@@ -112,20 +101,29 @@ export default function DeadPixelTestClient() {
         </div>
       )}
 
-      {/* Main Content */}
-      <article className="mx-auto max-w-4xl px-4 py-6 md:py-10">
-        <nav aria-label="Breadcrumb" className="mb-3 text-sm text-brand-muted">
-          <Link href="/" className="underline">Home</Link> <span aria-hidden="true">/</span> <span aria-current="page">Dead Pixel Test</span>
-        </nav>
-
-        {/* Tool Launch Section */}
-        <section className="mb-6 rounded-2xl border border-brand-line bg-white p-5 md:p-8">
-          <h1 className="mb-3 text-3xl font-extrabold sm:text-[38px]"><span className="text-brand-rasp">Dead Pixel</span> Test Tool</h1>
-          <p className="mb-5 max-w-[60ch] text-brand-muted">
-            Solid full-screen colors to help you find dead and stuck pixels by eye. Useful for new purchases, warranty claims and used devices.
-          </p>
-          <button type="button" onClick={() => enterFullscreen()} className={primary}>Start Dead Pixel Test</button>
-          <p className="mb-2 mt-5 text-sm text-brand-muted">Or start on a color:</p>
+      <ToolPage
+        href="/dead-pixel-test"
+        title="Dead Pixel Test Tool"
+        accent="Dead Pixel"
+        lead="Solid full-screen colors to help you find dead and stuck pixels by eye. Useful for new purchases, warranty claims and used devices."
+        limits={[
+          'It does not detect faults automatically. You find them by looking.',
+          'It cannot certify a screen against ISO 9241-307 or any other standard.',
+          'It cannot tell you whether your warranty or return policy covers a defect.',
+          'It cannot repair a pixel.',
+        ]}
+        sections={sections}
+        faqs={faqs}
+        cta={{ heading: 'Test Your Display Now', text: 'Free visual test for monitors, laptops and phones. Run it while you can still return the screen.', label: 'Start Dead Pixel Test', onClick: () => enterFullscreen() }}
+        relatedHeading="Related Screen Testing Tools"
+        related={[
+          ['/pixel-fixer', 'Try to unstick a stuck pixel (not a dead one) with color cycling. Contains flashing light.'],
+          ['/monitor-test', 'A series of full-screen patterns for checking colors, gray levels and uniformity by eye.'],
+          ['/black-screen', 'Pure black full screen to look for bright stuck pixels and backlight bleed.'],
+        ]}
+      >
+        <button type="button" onClick={() => enterFullscreen()} className={primary}>Start Dead Pixel Test</button>
+        <p className="mb-2 mt-5 text-sm text-brand-muted">Or start on a color:</p>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
             {colors.map((c, i) => (
               <button key={c.name} type="button" onClick={() => enterFullscreen(i)} aria-label={`Start on ${c.name}`} className="rounded-[10px] border border-brand-line bg-white p-1.5 hover:border-brand-blue">
@@ -135,37 +133,7 @@ export default function DeadPixelTestClient() {
             ))}
           </div>
           <p className="mt-4 text-sm text-brand-muted">No download. Takes a few minutes. Press Esc or use the Exit button to close.</p>
-        </section>
-
-        <Article sections={sections} faqs={faqs} brand />
-
-        {/* CTA Section */}
-        <section className="mb-10 rounded-2xl border border-brand-line bg-brand-tint p-6 md:p-8">
-          <h2 className="mb-3 text-2xl font-bold">Test Your Display Now</h2>
-          <p className="mb-5 text-brand-muted">
-            Free visual test for monitors, laptops and phones. Run it while you can still return the screen.
-          </p>
-          <button type="button" onClick={() => enterFullscreen()} className={primary}>Start Dead Pixel Test</button>
-        </section>
-
-        {/* Related Tools */}
-        <section>
-          <h2 className="mb-4 text-2xl font-bold">Related Screen Testing Tools</h2>
-          <ul className="border-t border-brand-line">
-            {related.map((r) => (
-              <li key={r.href} className="border-b border-brand-line">
-                <Link href={r.href} className="flex items-start gap-3 py-4 hover:bg-white">
-                  <ToolIcon href={r.href} className="mt-1 text-brand-blue" />
-                  <span>
-                    <span className="block font-semibold text-brand-blue">{r.name}</span>
-                    <span className="block text-brand-muted">{r.text}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </article>
+        </ToolPage>
     </>
   )
 }

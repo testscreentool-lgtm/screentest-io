@@ -1,8 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
-import Article from '../../components/Article'
+import ToolPage, { primary } from '../../components/ToolPage'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 import { sections, faqs } from './content'
 
@@ -12,13 +11,6 @@ const colors = [
   ['Green', '#00ff00'],
   ['Blue', '#0000ff'],
   ['White', '#ffffff'],
-]
-
-const related = [
-  ['/dead-pixel-test', 'Dead Pixel Test'],
-  ['/pixel-fixer', 'Pixel Fixer (flashing light)'],
-  ['/black-screen', 'Black Screen Test'],
-  ['/white-screen', 'White Screen Test'],
 ]
 
 export default function StuckPixelClient() {
@@ -48,40 +40,30 @@ export default function StuckPixelClient() {
         </div>
       )}
 
-      <article className="max-w-4xl mx-auto px-4 py-12">
-        <section className="mb-12 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-700 p-8 text-white shadow-xl">
-          <h1 className="text-4xl font-bold mb-4">Stuck Pixel Test</h1>
-          <p className="text-xl mb-6">
-            Show solid colors in full screen and look for a dot that stays lit in the wrong color.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setIndex(0)
-              setOpen(true)
-            }}
-            className="rounded-lg bg-white px-8 py-4 text-lg font-bold text-blue-700 shadow-lg hover:bg-gray-100"
-          >
-            Start Stuck Pixel Test
-          </button>
-          <p className="mt-4 text-sm">No download • Free • No flashing</p>
-        </section>
-
-        <Article sections={sections} faqs={faqs} />
-
-        <nav aria-label="Related tools" className="rounded-xl bg-white p-6 shadow-lg">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Related Tools</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {related.map(([href, label]) => (
-              <li key={href}>
-                <Link href={href} className="block rounded-lg border-2 border-gray-200 p-4 font-semibold text-blue-700 hover:border-blue-400">
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </article>
+      <ToolPage
+        href="/stuck-pixel-test"
+        title="Stuck Pixel Test"
+        accent="Stuck Pixel"
+        lead="Show solid colors in full screen and look for a dot that stays lit in the wrong color."
+        limits={[
+          'It cannot tell you whether a stuck pixel will recover.',
+          'It does not flash or repair anything.',
+          'It cannot tell a fault from dirt stuck to the screen. Clean it and look again.',
+          'It does not know your warranty’s pixel policy.',
+        ]}
+        sections={sections}
+        faqs={faqs}
+        relatedHeading="Related Tools"
+        related={[
+          ['/dead-pixel-test', 'Check for dots that stay dark as well as lit ones.'],
+          ['/pixel-fixer', 'Try to unstick a lit pixel. Contains flashing light.'],
+          ['/black-screen', 'Lit dots are easiest to see on pure black.'],
+          ['/white-screen', 'Dark dots are easiest to see on pure white.'],
+        ]}
+      >
+        <button type="button" onClick={() => { setIndex(0); setOpen(true) }} className={primary}>Start Stuck Pixel Test</button>
+        <p className="mt-4 text-sm text-brand-muted">No download, free, no flashing.</p>
+      </ToolPage>
     </>
   )
 }

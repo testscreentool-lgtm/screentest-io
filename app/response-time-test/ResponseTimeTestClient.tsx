@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import Article from '../../components/Article'
+import ToolPage, { primary } from '../../components/ToolPage'
 import { sections, faqs } from './content'
 
 type TestSpeed = 'slow' | 'medium' | 'fast' | 'veryfast'
@@ -104,151 +104,80 @@ export default function ResponseTimeTestClient() {
   }
 
   return (
-    <>
-      {/* Schema Markup */}
-      <article className="max-w-4xl mx-auto px-4 py-12">
+    <ToolPage
+      href="/response-time-test"
+      title="Response Time Test"
+      accent="Response Time"
+      lead="Moving shapes to help you see ghosting and motion blur and compare overdrive settings. A visual check, not a millisecond measurement."
+      limits={[
+        'It does not measure response time in milliseconds.',
+        'Some blur comes from how your eyes track a sample-and-hold screen, not from slow pixels.',
+        'It does not measure input lag.',
+        'Dropped browser frames can look like stutter that the monitor did not cause.',
+      ]}
+      sections={sections}
+      faqs={faqs}
+      cta={{ heading: 'Test Your Response Time Now', text: 'Watch the moving shape for trails and compare your overdrive settings.', label: 'Run UFO Test', onClick: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); startTest() } }}
+      relatedHeading="Related Gaming Monitor Tests"
+      related={[
+        ['/refresh-rate-test', 'Estimate your refresh rate and check for a 60Hz setting.'],
+        ['/monitor-test', 'Eight visual tests: pixels, colors, uniformity, backlight bleed.'],
+        ['/black-screen', 'Backlight bleed, IPS glow and black level in a dark room.'],
+      ]}
+    >
+      <button type="button" onClick={isRunning ? () => setIsRunning(false) : startTest} className={`mb-5 ${primary}`}>
+        {isRunning ? 'Stop Test' : 'Start UFO Test'}
+      </button>
+      {/* Test Canvas */}
+      <div className="mb-5 rounded-2xl bg-brand-bg p-3">
+        <canvas
+          role="img"
+          aria-label="Moving test pattern for spotting ghosting"
+          ref={canvasRef}
+          width={800}
+          height={200}
+          className="w-full rounded-lg border border-brand-line bg-gray-200"
+        />
         
-        {/* Tool Section */}
-        <section className="mb-12">
-          <div className="bg-gradient-to-r from-purple-600 to-pink-700 text-white rounded-xl p-8 shadow-xl">
-            <h1 className="text-4xl font-bold mb-4">Response Time Test</h1>
-            <p className="text-xl mb-6">
-              Moving shapes to help you see ghosting and motion blur and compare overdrive settings. A visual check, not a millisecond measurement.
-            </p>
-
-            <div className="flex gap-4 mb-6">
-              {!isRunning ? (
-                <button
-                  onClick={startTest}
-                  className="bg-white text-purple-600 font-bold px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-colors flex-1"
-                >
-                  ▶ Start UFO Test
-                </button>
-              ) : (
-                <button
-                  onClick={() => setIsRunning(false)}
-                  className="bg-red-600 text-white font-bold px-8 py-4 rounded-lg text-lg hover:bg-red-700 transition-colors flex-1"
-                >
-                  ⏹ Stop Test
-                </button>
-              )}
-            </div>
-
-            {/* Test Canvas */}
-            <div className="bg-gray-900 rounded-lg p-4 mb-6">
-              <canvas
-                role="img"
-                aria-label="Moving test pattern for spotting ghosting"
-                ref={canvasRef}
-                width={800}
-                height={200}
-                className="w-full border-2 border-gray-700"
-              />
-              
-              {showInstructions && !isRunning && (
-                <div className="text-center py-8 text-gray-400">
-                  <p className="text-lg mb-2">👁️ Track the moving object with your eyes</p>
-                  <p>Look for trails (ghosting) or bright halos (inverse ghosting)</p>
-                </div>
-              )}
-            </div>
-
-            {/* Controls */}
-            <div className="grid md:grid-cols-2 gap-4 mb-6">
-              <div>
-                <label htmlFor="rt-pattern" className="block text-sm font-semibold mb-2">Test Pattern:</label>
-                <select
-                  id="rt-pattern"
-                  value={pattern}
-                  onChange={(e) => setPattern(e.target.value as TestPattern)}
-                  className="w-full px-4 py-2 rounded bg-white text-gray-900 font-semibold"
-                >
-                  <option value="ufo">UFO (Standard Test)</option>
-                  <option value="squares">Color Squares</option>
-                  <option value="text">Scrolling Text</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="rt-speed" className="block text-sm font-semibold mb-2">Speed:</label>
-                <select
-                  id="rt-speed"
-                  value={speed}
-                  onChange={(e) => setSpeed(e.target.value as TestSpeed)}
-                  className="w-full px-4 py-2 rounded bg-white text-gray-900 font-semibold"
-                >
-                  <option value="slow">Slow (Easier to see)</option>
-                  <option value="medium">Medium (Recommended)</option>
-                  <option value="fast">Fast (Gaming Speed)</option>
-                  <option value="veryfast">Very Fast (Competitive)</option>
-                </select>
-              </div>
-            </div>
-
-            <p className="text-sm opacity-90 mt-4">
-              Fullscreen recommended • Track with eyes, don't stare • Adjust Overdrive in monitor OSD
-            </p>
+        {showInstructions && !isRunning && (
+          <div className="text-center py-8 text-brand-muted">
+            <p className="text-lg mb-2">Track the moving object with your eyes</p>
+            <p>Look for trails (ghosting) or bright halos (inverse ghosting)</p>
           </div>
-        </section>
+        )}
+      </div>
 
-        <Article sections={sections} faqs={faqs} />
-
-        {/* CTA Section */}
-        <section className="mb-12">
-          <div className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white rounded-lg p-8">
-            <h2 className="text-3xl font-bold mb-4">Test Your Response Time Now</h2>
-            <p className="text-lg mb-6">
-              Watch the moving shape for trails and compare your overdrive settings.
-            </p>
-            <button 
-              onClick={() => {
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-                setTimeout(() => startTest(), 500)
-              }}
-              className="bg-white text-purple-600 font-bold px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-colors"
-            >
-              Run UFO Test →
-            </button>
-            <p className="mt-4 text-sm opacity-90">
-              Visual check • Free • Overdrive tips
-            </p>
-          </div>
-        </section>
-
-        {/* Related Tools */}
-        <section>
-          <h2 className="text-3xl font-bold mb-6">Related Gaming Monitor Tests</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Refresh Rate Test</h3>
-              <p className="text-gray-600 mb-4">
-                Estimate your refresh rate and check for a 60Hz setting.
-              </p>
-              <a href="/refresh-rate-test" className="text-purple-600 hover:text-purple-800 font-medium">
-                Test Refresh Rate →
-              </a>
-            </div>
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Monitor Test</h3>
-              <p className="text-gray-600 mb-4">
-                Eight visual tests: pixels, colors, uniformity, backlight bleed.
-              </p>
-              <a href="/monitor-test" className="text-purple-600 hover:text-purple-800 font-medium">
-                Full Monitor Test →
-              </a>
-            </div>
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Black Screen Test</h3>
-              <p className="text-gray-600 mb-4">
-                Detect backlight bleed, IPS glow, and OLED black level quality. Dark room test.
-              </p>
-              <a href="/black-screen-test" className="text-purple-600 hover:text-purple-800 font-medium">
-                Test Black Level →
-              </a>
-            </div>
-          </div>
-        </section>
-
-      </article>
-    </>
+      {/* Controls */}
+      <div className="grid md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label htmlFor="rt-pattern" className="block text-sm font-semibold mb-2">Test Pattern:</label>
+          <select
+            id="rt-pattern"
+            value={pattern}
+            onChange={(e) => setPattern(e.target.value as TestPattern)}
+            className="w-full rounded-lg border border-brand-line bg-white px-4 py-2 font-semibold"
+          >
+            <option value="ufo">UFO (Standard Test)</option>
+            <option value="squares">Color Squares</option>
+            <option value="text">Scrolling Text</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="rt-speed" className="block text-sm font-semibold mb-2">Speed:</label>
+          <select
+            id="rt-speed"
+            value={speed}
+            onChange={(e) => setSpeed(e.target.value as TestSpeed)}
+            className="w-full rounded-lg border border-brand-line bg-white px-4 py-2 font-semibold"
+          >
+            <option value="slow">Slow (Easier to see)</option>
+            <option value="medium">Medium (Recommended)</option>
+            <option value="fast">Fast (Gaming Speed)</option>
+            <option value="veryfast">Very Fast (Competitive)</option>
+          </select>
+        </div>
+      </div>
+      <p className="mt-4 text-sm text-brand-muted">Track the object with your eyes and change Overdrive in your monitor’s menu.</p>
+    </ToolPage>
   )
 }

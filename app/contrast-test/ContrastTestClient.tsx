@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Article from '../../components/Article'
+import ToolPage, { primary, exitButton } from '../../components/ToolPage'
 import { sections, faqs } from './content'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 
@@ -43,7 +43,7 @@ export default function ContrastTestClient() {
         )
       case 'checkerboard':
         return (
-          <div className="w-full h-full grid grid-cols-16 grid-rows-9">
+          <div className="grid h-full w-full" style={{ gridTemplateColumns: 'repeat(16, 1fr)' }}>
             {Array.from({ length: 144 }).map((_, i) => (
               <div
                 key={i}
@@ -105,134 +105,56 @@ export default function ContrastTestClient() {
     }
   }
 
-  const enterFullscreen = () => {
-    setShowFullscreen(true)
-    document.body.style.overflow = 'hidden'
-  }
-
-  const exitFullscreen = () => {
-    setShowFullscreen(false)
-    document.body.style.overflow = 'auto'
-  }
+  const start = () => setShowFullscreen(true)
 
   return (
     <>
-      {/* Schema Markup */}
-      {/* Fullscreen Test */}
       {showFullscreen && (
-        <div className="fixed inset-0 z-50" onClick={exitFullscreen}>
+        <div className="fixed inset-0 z-50 cursor-pointer" onClick={() => setShowFullscreen(false)}>
           {renderPattern()}
+          <button type="button" className={`absolute bottom-4 right-4 ${exitButton}`}>Exit (Esc)</button>
         </div>
       )}
 
-      <article className="max-w-4xl mx-auto px-4 py-12">
-        
-        {/* Tool Section */}
-        <section className="mb-12">
-          <div className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white rounded-xl p-8 shadow-xl">
-            <h1 className="text-4xl font-bold mb-4">Contrast Test</h1>
-            <p className="text-xl mb-6">
-              Check black levels, gray steps and gamma by eye. These patterns do not measure contrast ratio.
-            </p>
-
-            {/* Pattern Selection */}
-            <div className="bg-white rounded-lg p-6 mb-6">
-              <label className="block text-gray-900 font-semibold mb-3 text-lg">
-                Select Test Pattern:
-              </label>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
-                {(Object.keys(patterns) as TestPattern[]).map((pattern) => (
-                  <button
-                    key={pattern}
-                    onClick={() => setTestPattern(pattern)}
-                    className={`p-4 rounded-lg font-semibold transition-colors text-left ${
-                      testPattern === pattern
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                    }`}
-                  >
-                    <div className="font-bold mb-1">{patterns[pattern].name}</div>
-                    <div className="text-sm opacity-90">{patterns[pattern].desc}</div>
-                  </button>
-                ))}
-              </div>
-
-              <button
-                onClick={enterFullscreen}
-                className="w-full bg-indigo-600 text-white font-bold px-8 py-4 rounded-lg text-lg hover:bg-indigo-700 transition-colors"
-              >
-                🎨 Test Pattern in Fullscreen
-              </button>
-            </div>
-
-            <div className="bg-indigo-100 border-l-4 border-indigo-400 p-4 text-gray-900 rounded">
-              <p className="font-semibold mb-2">Testing Tips:</p>
-              <ul className="text-sm space-y-1">
-                <li>• Test in completely dark room for accurate black level assessment</li>
-                <li>• IPS blacks often look grayish in a dark room; VA blacks are usually deeper</li>
-                <li>• OLED pixels switch off to show black</li>
-                <li>• Compare native contrast figures, not "dynamic contrast"</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <Article sections={sections} faqs={faqs} />
-
-        {/* CTA Section */}
-        <section className="mb-12">
-          <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg p-8">
-            <h2 className="text-3xl font-bold mb-4">Test Your Monitor Contrast</h2>
-            <p className="text-lg mb-6">
-              Look at black levels, gray steps and gamma on your own screen.
-            </p>
-            <button 
-              onClick={() => {
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-                setTimeout(() => enterFullscreen(), 500)
-              }}
-              className="bg-white text-purple-600 font-bold px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-colors"
-            >
-              Run Contrast Test →
+      <ToolPage
+        href="/contrast-test"
+        title="Contrast Test"
+        accent="Contrast"
+        lead="Check black levels, gray steps and gamma by eye. These patterns do not measure contrast ratio."
+        limits={[
+          'It does not measure contrast ratio. That needs a light meter.',
+          'Browser color management and screen scaling can change how the patterns look.',
+          'The gamma pattern is a rough guide: scaling can blur its one-pixel stripes.',
+          'It cannot tell you which monitor setting is factory correct.',
+        ]}
+        sections={sections}
+        faqs={faqs}
+        cta={{ heading: 'Test Your Monitor Contrast', text: 'Look at black levels, gray steps and gamma on your own screen.', label: 'Run Contrast Test', onClick: start }}
+        relatedHeading="Related Display Tests"
+        related={[
+          ['/brightness-test', 'Check brightness uniformity and learn what nits and DisplayHDR mean.'],
+          ['/black-screen', 'Look for backlight bleed and compare black levels.'],
+          ['/monitor-test', 'Eight full-screen patterns for a visual monitor check.'],
+        ]}
+      >
+        <p className="mb-2 font-semibold">Select a test pattern</p>
+        <div className="mb-4 grid grid-cols-2 gap-2 md:grid-cols-3">
+          {(Object.keys(patterns) as TestPattern[]).map((p) => (
+            <button key={p} type="button" aria-pressed={testPattern === p} onClick={() => setTestPattern(p)} className={`rounded-[10px] border p-3 text-left ${testPattern === p ? 'border-brand-blue bg-brand-tint' : 'border-brand-line bg-white hover:border-brand-blue'}`}>
+              <span className="block font-semibold">{patterns[p].name}</span>
+              <span className="block text-sm text-brand-muted">{patterns[p].desc}</span>
             </button>
-          </div>
-        </section>
-
-        {/* Related Tools */}
-        <section>
-          <h2 className="text-3xl font-bold mb-6">Related Display Tests</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Brightness Test</h3>
-              <p className="text-gray-600 mb-4">
-                Check brightness uniformity and learn what nits and DisplayHDR mean.
-              </p>
-              <a href="/brightness-test" className="text-purple-600 hover:text-purple-800 font-medium">
-                Test Brightness →
-              </a>
-            </div>
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Black Screen Test</h3>
-              <p className="text-gray-600 mb-4">
-                Detect backlight bleed, test black level quality, compare IPS glow vs VA vs OLED blacks.
-              </p>
-              <a href="/black-screen-test" className="text-purple-600 hover:text-purple-800 font-medium">
-                Test Black Level →
-              </a>
-            </div>
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Monitor Test</h3>
-              <p className="text-gray-600 mb-4">
-                Eight full-screen patterns for a visual monitor check.
-              </p>
-              <a href="/monitor-test" className="text-purple-600 hover:text-purple-800 font-medium">
-                Full Monitor Test →
-              </a>
-            </div>
-          </div>
-        </section>
-
-      </article>
+          ))}
+        </div>
+        <button type="button" onClick={start} className={primary}>Show pattern in full screen</button>
+        <p className="mb-2 mt-5 font-semibold">Testing tips</p>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-brand-muted">
+          <li>Use a dark room to judge black levels</li>
+          <li>IPS blacks often look grayish in a dark room; VA blacks are usually deeper</li>
+          <li>OLED pixels switch off to show black</li>
+          <li>Compare native contrast figures, not “dynamic contrast”</li>
+        </ul>
+      </ToolPage>
     </>
   )
 }

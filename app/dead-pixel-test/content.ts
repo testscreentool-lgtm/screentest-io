@@ -76,7 +76,17 @@ export const sections: Section[] = [
     "after": [
       "This test relies on your eyes. It does not detect pixel faults automatically or certify a screen against any standard."
     ]
-  }
+  },
+{
+  h: 'What to Include in a Warranty or Return Claim',
+  p: ['Check the seller’s return deadline first, because it is usually the shorter one. Then gather:'],
+  list: [
+    'The model name, serial number and proof of purchase.',
+    'A photo of the defect taken with another device, plus one that shows where on the screen it is.',
+    'The colors on which the dot appears, and whether it is dark or lit.',
+    'The date you first noticed it, and whether the screen has been dropped or damaged.',
+  ],
+}
 ]
 
 export const faqs: Faq[] = [

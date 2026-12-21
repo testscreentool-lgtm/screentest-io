@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Article from '../../components/Article'
+import ToolPage from '../../components/ToolPage'
 import { sections, faqs } from './content'
 import { ppi } from './ppi'
 
@@ -25,56 +25,43 @@ export default function ScreenResolutionClient() {
 
 
   return (
-    <>
-      
-      <div className="min-h-screen bg-gray-50">
-        <article className="max-w-4xl mx-auto px-4 py-8">
-          <header className="mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Screen Resolution Test: Check Resolution & Pixel Density
-            </h1>
-            <p className="text-xl text-gray-600 mb-6">
-              See the screen resolution your browser reports and calculate pixel density from your screen size.
-            </p>
-
-            <div className="min-h-[19rem] md:min-h-[12rem] bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 md:p-8 border-2 border-blue-200 mb-6">
-              {resolution && (
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-white rounded-lg p-6 text-center">
-                    <div className="text-4xl font-bold text-blue-700 mb-2">{resolution.width} × {resolution.height}</div>
-                    <div className="text-gray-600">Estimated screen resolution (pixels)</div>
-                    <div className="text-sm text-gray-500 mt-1">Device pixel ratio {resolution.ratio}</div>
-                  </div>
-                  <div className="bg-white rounded-lg p-6 text-center">
-                    <label htmlFor="diagonal" className="block text-gray-700 font-semibold mb-2">Screen diagonal in inches</label>
-                    <input id="diagonal" type="number" inputMode="decimal" min="1" step="0.1" placeholder="e.g. 24" value={inches} onChange={(e) => setInches(e.target.value)} className="w-32 rounded border-2 border-gray-300 px-3 py-2 text-center" />
-                    <output htmlFor="diagonal" className="block text-2xl font-bold text-green-700 mt-2">{density ? `≈ ${density} PPI` : 'Enter size for PPI'}</output>
-                    <p className="text-sm text-gray-500 mt-1">Calculated from the estimated resolution and the size you enter. Not a hardware measurement.</p>
-                  </div>
-                </div>
-              )}
+    <ToolPage
+      href="/screen-resolution"
+      title="Screen Resolution Test: Check Resolution & Pixel Density"
+      accent="Screen Resolution"
+      lead="See the screen resolution your browser reports and calculate pixel density from your screen size."
+      limits={[
+        'It shows values your browser reports, which zoom and system scaling can change.',
+        'It cannot read the panel’s native resolution or physical size.',
+        'The pixel density is only as accurate as the screen size you type.',
+        'It does not tell you which refresh rate or color depth is in use.',
+      ]}
+      sections={sections}
+      faqs={faqs}
+      relatedHeading="Related Tools"
+      related={[
+        ['/dead-pixel-test', 'Look for dead and stuck pixels with solid colors.'],
+        ['/refresh-rate-test', 'Estimate the refresh rate your browser runs at.'],
+        ['/monitor-test', 'Check text sharpness and more with full-screen patterns.'],
+      ]}
+    >
+        <div className="min-h-[19rem] md:min-h-[12rem] rounded-2xl bg-brand-bg p-4">
+          {resolution && (
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-white rounded-lg p-6 text-center">
+                <div className="text-4xl font-bold text-brand-blue mb-2">{resolution.width} × {resolution.height}</div>
+                <div className="text-brand-muted">Estimated screen resolution (pixels)</div>
+                <div className="text-sm text-brand-muted mt-1">Device pixel ratio {resolution.ratio}</div>
+              </div>
+              <div className="bg-white rounded-lg p-6 text-center">
+                <label htmlFor="diagonal" className="block text-gray-700 font-semibold mb-2">Screen diagonal in inches</label>
+                <input id="diagonal" type="number" inputMode="decimal" min="1" step="0.1" placeholder="e.g. 24" value={inches} onChange={(e) => setInches(e.target.value)} className="w-32 rounded border-2 border-gray-300 px-3 py-2 text-center" />
+                <output htmlFor="diagonal" className="block text-2xl font-bold text-brand-teal mt-2">{density ? `≈ ${density} PPI` : 'Enter size for PPI'}</output>
+                <p className="text-sm text-brand-muted mt-1">Calculated from the estimated resolution and the size you enter. Not a hardware measurement.</p>
+              </div>
             </div>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-6 text-sm text-gray-600">
-              <span>✓ Instant</span>
-              <span>✓ Browser-reported values</span>
-              <span>✓ All Devices</span>
-            </div>
-          </header>
-
-          <div className="prose prose-lg max-w-none">
-        <Article sections={sections} faqs={faqs} />
-            <nav aria-label="Related tools" className="rounded-xl bg-white p-6 shadow-lg">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Related Tools</h2>
-            <ul className="space-y-3">
-              <li><a href="/dead-pixel-test" className="text-blue-700 font-semibold hover:underline">Dead Pixel Test</a></li>
-              <li><a href="/refresh-rate-test" className="text-blue-700 font-semibold hover:underline">Refresh Rate Test</a></li>
-              <li><a href="/monitor-test" className="text-blue-700 font-semibold hover:underline">Monitor Test</a></li>
-            </ul>
-            </nav>
-          </div>
-        </article>
-      </div>
-    </>
+          )}
+        </div>
+    </ToolPage>
   )
 }

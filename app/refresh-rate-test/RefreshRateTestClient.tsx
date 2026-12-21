@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import Article from '../../components/Article'
+import ToolPage, { primary } from '../../components/ToolPage'
 import { sections, faqs } from './content'
 
 export default function RefreshRateTestClient() {
@@ -74,15 +74,6 @@ export default function RefreshRateTestClient() {
     animationIdRef.current = requestAnimationFrame(measureFrame)
   }
 
-  const getStatusColor = (hz: number) => {
-    if (hz >= 360) return 'text-purple-600'
-    if (hz >= 240) return 'text-blue-600'
-    if (hz >= 144) return 'text-green-700'
-    if (hz >= 120) return 'text-yellow-600'
-    if (hz >= 75) return 'text-orange-600'
-    return 'text-red-600'
-  }
-
   const getStatusMessage = (hz: number) => {
     if (hz === 0) return 'Waiting for test to start...'
     if (hz >= 360) return '360Hz+ Elite Esports'
@@ -96,138 +87,49 @@ export default function RefreshRateTestClient() {
   }
 
   return (
-    <>
-      {/* Main Content */}
-      <article className="max-w-4xl mx-auto px-4 py-12">
-        
-        {/* Tool Section */}
-        <section className="mb-12">
-          <div className="bg-gradient-to-r from-green-600 to-teal-700 text-white rounded-xl p-8 shadow-xl">
-            <h1 className="text-4xl font-bold mb-4">Refresh Rate Test</h1>
-            <p className="text-xl mb-6">
-              Estimate the refresh rate your browser is running at and see if a 144Hz, 240Hz or 360Hz display is stuck at 60Hz.
-            </p>
-
-            {/* Test Display */}
-            <div className="bg-white rounded-lg p-8 mb-6">
-              <div className="text-center mb-6">
-                <div className={`text-7xl font-bold mb-2 ${getStatusColor(refreshRate)}`}>
-                  {isTesting ? refreshRate : '?'}
-                  <span className="text-4xl">Hz</span>
-                </div>
-                <div className="text-gray-600 text-xl font-semibold">
-                  {getStatusMessage(refreshRate)}
-                </div>
-                {isTesting && (
-                  <div className="mt-4 space-y-2">
-                    <div className="text-gray-600">
-                      FPS: <span className="font-bold">{fps.toFixed(1)}</span>
-                    </div>
-                    <div className="text-gray-600">
-                      Frames Measured: <span className="font-bold">{frameCount}</span>
-                    </div>
-                    <div className="text-gray-600">
-                      Test Duration: <span className="font-bold">{testDuration}s</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex justify-center gap-4">
-                {!isTesting ? (
-                  <button
-                    onClick={() => setIsTesting(true)}
-                    className="bg-green-700 text-white font-bold px-8 py-4 rounded-lg text-lg hover:bg-green-800 transition-colors shadow-lg"
-                  >
-                    ▶ Start Test
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => setIsTesting(false)}
-                    className="bg-red-600 text-white font-bold px-8 py-4 rounded-lg text-lg hover:bg-red-700 transition-colors shadow-lg"
-                  >
-                    ⏹ Stop Test
-                  </button>
-                )}
-              </div>
-
-              {refreshRate === 60 && isTesting && testDuration > 5 && (
-                <div className="mt-6 bg-blue-50 border-l-4 border-blue-500 p-4">
-                  <p className="text-gray-800 font-semibold mb-2">
-                    Reading 60Hz
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    This is normal for a 60Hz display. If yours supports a higher rate, check your display settings and cable.
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <p className="text-sm opacity-90">
-              Keep browser tab active • Run for a few seconds to let it settle • Works on all devices
-            </p>
+    <ToolPage
+      href="/refresh-rate-test"
+      title="Refresh Rate Test"
+      accent="Refresh Rate"
+      lead="Estimate the refresh rate your browser is running at and see if a 144Hz, 240Hz or 360Hz display is stuck at 60Hz."
+      limits={[
+        'It measures how often your browser draws, not the panel’s specification.',
+        'Variable refresh, battery saver, background load or browser limits can lower the reading.',
+        'It cannot tell whether the cable, port, graphics setting or monitor is the cause.',
+        'It does not measure response time or input lag.',
+      ]}
+      sections={sections}
+      faqs={faqs}
+      cta={{ heading: 'Test Your Refresh Rate Now', text: 'A few seconds shows whether your browser is drawing at 60Hz or higher.', label: 'Run Refresh Rate Test', onClick: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setIsTesting(true) } }}
+      relatedHeading="Related Display Testing Tools"
+      related={[
+        ['/response-time-test', 'Look for motion blur and ghosting with moving shapes.'],
+        ['/monitor-test', 'Eight visual tests: pixels, colors, uniformity, text sharpness, backlight bleed.'],
+        ['/screen-resolution', 'See your resolution and calculate pixel density.'],
+      ]}
+    >
+      <div className="rounded-2xl bg-brand-bg p-6 text-center">
+        <div className="text-7xl font-bold">
+          {isTesting ? refreshRate : '?'}<span className="text-4xl">Hz</span>
+        </div>
+        <div className="text-xl font-semibold text-brand-muted">{getStatusMessage(refreshRate)}</div>
+        {isTesting && (
+          <div className="mt-4 space-y-1 text-brand-muted">
+            <div>FPS: <span className="font-bold">{fps.toFixed(1)}</span></div>
+            <div>Frames measured: <span className="font-bold">{frameCount}</span></div>
+            <div>Test duration: <span className="font-bold">{testDuration}s</span></div>
           </div>
-        </section>
-
-        <Article sections={sections} faqs={faqs} />
-
-        {/* CTA Section */}
-        <section className="mb-12">
-          <div className="bg-gradient-to-r from-green-600 to-blue-700 text-white rounded-lg p-8">
-            <h2 className="text-3xl font-bold mb-4">Test Your Refresh Rate Now</h2>
-            <p className="text-lg mb-6">
-              A few seconds shows whether your browser is drawing at 60Hz or higher.
-            </p>
-            <button 
-              onClick={() => {
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-                setTimeout(() => setIsTesting(true), 500)
-              }}
-              className="bg-white text-green-700 font-bold px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-colors"
-            >
-              Run Refresh Rate Test →
-            </button>
-            <p className="mt-4 text-sm opacity-90">
-              Live browser estimate • Works on all devices • Troubleshooting included
-            </p>
-          </div>
-        </section>
-
-        {/* Related Tools */}
-        <section>
-          <h2 className="text-3xl font-bold mb-6">Related Display Testing Tools</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Monitor Test</h3>
-              <p className="text-gray-600 mb-4">
-                Eight visual tests: pixels, colors, uniformity, text sharpness, backlight bleed.
-              </p>
-              <a href="/monitor-test" className="text-green-700 hover:text-green-800 font-medium">
-                Full Monitor Test →
-              </a>
-            </div>
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Response Time Test</h3>
-              <p className="text-gray-600 mb-4">
-                Look for motion blur and ghosting with moving shapes.
-              </p>
-              <a href="/response-time-test" className="text-green-700 hover:text-green-800 font-medium">
-                Test Response Time →
-              </a>
-            </div>
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Dead Pixel Test</h3>
-              <p className="text-gray-600 mb-4">
-                Find dead and stuck pixels with solid colors.
-              </p>
-              <a href="/dead-pixel-test" className="text-green-700 hover:text-green-800 font-medium">
-                Check Dead Pixels →
-              </a>
-            </div>
-          </div>
-        </section>
-
-      </article>
-    </>
+        )}
+        <button type="button" onClick={() => setIsTesting(!isTesting)} className={`mt-5 ${primary}`}>
+          {isTesting ? 'Stop Test' : 'Start Test'}
+        </button>
+        {refreshRate === 60 && isTesting && testDuration > 5 && (
+          <p className="mt-5 border-t border-brand-line pt-4 text-sm text-brand-muted">
+            Reading 60Hz. This is normal for a 60Hz display. If yours supports a higher rate, check your display settings and cable.
+          </p>
+        )}
+      </div>
+      <p className="mt-4 text-sm text-brand-muted">Keep this tab active and run for a few seconds to let it settle.</p>
+    </ToolPage>
   )
 }

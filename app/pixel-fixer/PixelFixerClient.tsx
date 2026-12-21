@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import Article from '../../components/Article'
+import ToolPage, { primary } from '../../components/ToolPage'
 import { sections, faqs } from './content'
 
 export default function PixelFixerClient() {
@@ -66,7 +66,7 @@ export default function PixelFixerClient() {
           <button type="button" autoFocus onClick={() => warningRef.current?.close()} className="rounded-lg border-2 border-gray-300 px-5 py-3 font-semibold">
             Cancel
           </button>
-          <button type="button" onClick={start} disabled={!accepted || reducedMotion} className="rounded-lg bg-purple-700 px-5 py-3 font-semibold text-white disabled:opacity-40">
+          <button type="button" onClick={start} disabled={!accepted || reducedMotion} className="rounded-lg bg-brand-blue px-5 py-3 font-semibold text-white disabled:opacity-40">
             Start flashing
           </button>
         </div>
@@ -112,84 +112,34 @@ export default function PixelFixerClient() {
         </dialog>
       )}
 
-      {/* Main Content */}
-      <article className="max-w-4xl mx-auto px-4 py-12">
-
-        {/* Tool Launch Section */}
-        <section className="mb-12">
-          <div className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-xl p-8 shadow-xl">
-            <h1 className="text-4xl font-bold mb-4">Pixel Fixer Tool</h1>
-            <p className="text-xl mb-4">
-              Flashing colors that may help unstick a stuck pixel. It cannot repair dead pixels and there is no guarantee.
-            </p>
-            <p className="mb-6 rounded-lg bg-yellow-100 p-4 font-semibold text-yellow-900">
-              ⚠️ Flashing light warning: this tool may trigger seizures in people with photosensitive epilepsy.
-              You will be asked to confirm before anything flashes.
-            </p>
-            <button type="button" onClick={openWarning} className="bg-white text-purple-700 font-bold px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-colors shadow-lg">
-              🔧 Launch Pixel Fixer Tool
-            </button>
-            <p className="mt-4 text-sm">No download • Free • Press Esc to stop</p>
-          </div>
-        </section>
-
-        <Article sections={sections} faqs={faqs} />
-
-        {/* CTA Section */}
-        <section className="mb-12">
-          <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg p-8">
-            <h2 className="text-3xl font-bold mb-4">Try Fixing Your Stuck Pixel Now</h2>
-            <p className="text-lg mb-6">
-              A free browser tool that may help a stuck pixel. It cannot repair dead pixels and there is no guarantee. Contains flashing light.
-            </p>
-            <button 
-              onClick={openWarning}
-              className="bg-white text-blue-600 font-bold px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-colors"
-            >
-              Launch Pixel Fixer Tool →
-            </button>
-            <p className="mt-4 text-sm opacity-90">
-              No download • Free • Contains flashing light
-            </p>
-          </div>
-        </section>
-
-        {/* Related Tools */}
-        <section>
-          <h2 className="text-3xl font-bold mb-6">Related Screen Testing Tools</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Dead Pixel Test</h3>
-              <p className="text-gray-600 mb-4">
-                Identify stuck and dead pixels before attempting repair. Uses solid color backgrounds to make defects visible.
-              </p>
-              <a href="/dead-pixel-test" className="text-blue-600 hover:text-blue-800 font-medium">
-                Test Your Screen →
-              </a>
-            </div>
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Monitor Test</h3>
-              <p className="text-gray-600 mb-4">
-                Visual checks for pixels, tint, uniformity, text sharpness and more.
-              </p>
-              <a href="/monitor-test" className="text-blue-600 hover:text-blue-800 font-medium">
-                Full Monitor Test →
-              </a>
-            </div>
-            <div className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3">Black Screen Test</h3>
-              <p className="text-gray-600 mb-4">
-                Pure black fullscreen to identify bright stuck pixels, test OLED black levels, and check for light bleed.
-              </p>
-              <a href="/black-screen-test" className="text-blue-600 hover:text-blue-800 font-medium">
-                Black Screen Test →
-              </a>
-            </div>
-          </div>
-        </section>
-
-      </article>
-
+      <ToolPage
+        href="/pixel-fixer"
+        title="Pixel Fixer Tool"
+        accent="Pixel Fixer"
+        lead="Flashing colors that may help unstick a stuck pixel. It cannot repair dead pixels and there is no guarantee."
+        limits={[
+          'It cannot repair dead pixels, lines, cracks or backlight faults.',
+          'There is no dependable success rate, and a pixel that recovers may stick again.',
+          'It cannot confirm that it worked. Check again with the stuck pixel test.',
+          'It does not replace a warranty claim.',
+        ]}
+        sections={sections}
+        faqs={faqs}
+        cta={{ heading: 'Try Fixing Your Stuck Pixel Now', text: 'A free browser tool that may help a stuck pixel. It cannot repair dead pixels and there is no guarantee. Contains flashing light.', label: 'Launch Pixel Fixer Tool', onClick: openWarning }}
+        relatedHeading="Related Screen Testing Tools"
+        related={[
+          ['/stuck-pixel-test', 'Confirm which colors the stuck pixel shows against, before and after.'],
+          ['/dead-pixel-test', 'Identify stuck and dead pixels before attempting repair.'],
+          ['/monitor-test', 'Visual checks for pixels, tint, uniformity and text sharpness.'],
+        ]}
+      >
+        <p className="mb-5 rounded-lg border border-yellow-600 bg-yellow-100 p-4 font-semibold text-yellow-900">
+          Flashing light warning: this tool may trigger seizures in people with photosensitive epilepsy.
+          You will be asked to confirm before anything flashes.
+        </p>
+        <button type="button" onClick={openWarning} className={primary}>Launch Pixel Fixer Tool</button>
+        <p className="mt-4 text-sm text-brand-muted">No download, free. Press Esc to stop.</p>
+      </ToolPage>
     </>
   )
 }

@@ -32,6 +32,16 @@ export const sections: Section[] = [
       'A stuck pixel sometimes recovers on its own or after rapid colour cycling. There is no guarantee. The pixel fixer uses flashing light, so read its warning before you start it.',
     ],
   },
+{
+  h: 'What to Do After You Find One',
+  list: [
+    'Mark down the position and the colors it shows against.',
+    'If the screen is new, check the seller’s return deadline before trying anything else.',
+    'Use the screen normally for a few days and look again, since some stuck pixels recover.',
+    'If you try the pixel fixer, read its flashing light warning, then repeat this test to see whether anything changed.',
+    'Do not press or rub the panel. It can cause more damage.',
+  ],
+}
 ]
 
 export const faqs: Faq[] = [

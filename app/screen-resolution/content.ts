@@ -55,7 +55,17 @@ export const sections: Section[] = [
     "p": [
       "Resolution is the number of pixels. Screen size is the physical diagonal. The same resolution looks less sharp on a larger screen because each pixel is bigger."
     ]
-  }
+  },
+{
+  h: 'Why the Number May Differ From Your Screen’s Specification',
+  p: ['The browser does not read the panel directly. The estimate can differ from the native resolution when:'],
+  list: [
+    'Browser zoom is not set to 100 percent.',
+    'The operating system uses a scaled display mode, which is common on laptops and Macs.',
+    'The computer is set to a lower resolution than the panel supports.',
+    'The browser window is on a different monitor from the one you meant to check.',
+  ],
+}
 ]
 
 export const faqs: Faq[] = [

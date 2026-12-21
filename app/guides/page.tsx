@@ -54,7 +54,7 @@ export default function GuidesPage() {
     {
       title: 'OLED Burn-in Prevention Guide',
       href: '/burn-in-prevention',
-      description: 'Reduce OLED burn-in risk on TVs, phones and monitors. Free screensaver patterns included.',
+      description: 'Settings that may lower OLED burn-in risk, plus a free moving pattern. No guarantee of protection.',
       category: 'Protection',
       readTime: '6 min',
       icon: '🛡️'

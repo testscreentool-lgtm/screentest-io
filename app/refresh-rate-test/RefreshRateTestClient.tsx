@@ -91,7 +91,7 @@ export default function RefreshRateTestClient() {
     if (hz >= 144) return '144Hz Competitive Gaming'
     if (hz >= 120) return '120Hz Console/High Refresh'
     if (hz >= 75) return '75Hz Entry Gaming'
-    if (hz === 60) return '60Hz Standard - May Need Configuration'
+    if (hz === 60) return '60Hz Standard'
     return `${hz}Hz Detected`
   }
 
@@ -152,12 +152,12 @@ export default function RefreshRateTestClient() {
               </div>
 
               {refreshRate === 60 && isTesting && testDuration > 5 && (
-                <div className="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4">
+                <div className="mt-6 bg-blue-50 border-l-4 border-blue-500 p-4">
                   <p className="text-gray-800 font-semibold mb-2">
-                    ⚠️ Stuck at 60Hz? See troubleshooting guide below
+                    Reading 60Hz
                   </p>
                   <p className="text-sm text-gray-600">
-                    If your monitor supports more than 60Hz, check your display settings and cable
+                    This is normal for a 60Hz display. If yours supports a higher rate, check your display settings and cable.
                   </p>
                 </div>
               )}

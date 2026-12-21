@@ -13,11 +13,11 @@ export default function BrightnessTestClient() {
   useFullscreenOverlay(showFullscreen, () => setShowFullscreen(false))
 
   const brightnessDescriptions = {
-    0: { desc: 'Black (0% brightness)', use: 'Testing minimum black level' },
-    25: { desc: 'Dark (25% brightness)', use: 'Dark room / night viewing' },
-    50: { desc: 'Medium (50% brightness)', use: 'Office / moderate lighting' },
-    75: { desc: 'Bright (75% brightness)', use: 'Bright room / daytime' },
-    100: { desc: 'Maximum (100% brightness)', use: 'Full white' }
+    0: { desc: 'Black (0% shade)', use: 'Check for glow and stuck pixels' },
+    25: { desc: 'Dark gray (25% shade)', use: 'Check shadow uniformity' },
+    50: { desc: 'Middle gray (50% shade)', use: 'Check for patches and banding' },
+    75: { desc: 'Light gray (75% shade)', use: 'Check for tint and uneven areas' },
+    100: { desc: 'White (100% shade)', use: 'Check for dark dots and tint' }
   }
 
   const enterFullscreen = () => {
@@ -35,7 +35,7 @@ export default function BrightnessTestClient() {
       <div 
         className="fixed inset-0 z-50 flex flex-col items-center justify-center"
         style={{ 
-          backgroundColor: `rgba(255, 255, 255, ${brightnessLevel / 100})`,
+          backgroundColor: `hsl(0 0% ${brightnessLevel}%)`,
           transition: 'background-color 0.3s ease'
         }}
       >
@@ -46,9 +46,10 @@ export default function BrightnessTestClient() {
           </div>
           
           <div className="bg-black/80 px-6 py-4 rounded-lg backdrop-blur-sm flex items-center gap-4">
-            <label className="text-white text-sm font-medium">Brightness:</label>
+            <label className="text-white text-sm font-medium">Test shade:</label>
             <input
               type="range"
+              aria-label="Test shade level"
               min="0"
               max="100"
               step="25"
@@ -56,7 +57,7 @@ export default function BrightnessTestClient() {
               onChange={(e) => setBrightnessLevel(Number(e.target.value) as BrightnessLevel)}
               className="w-64 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-orange-500"
             />
-            <span className="text-white text-sm font-mono min-w-[60px]">{brightnessLevel}%</span>
+            <span className="text-white text-sm font-mono min-w-[60px]">{brightnessLevel}% shade</span>
           </div>
 
           <button
@@ -99,8 +100,7 @@ export default function BrightnessTestClient() {
 
             <div className="flex flex-wrap items-center gap-6 text-sm text-gray-600">
               <span>✓ 100% Free</span>
-              <span>✓ 5 Test Levels</span>
-              <span>✓ HDR Verification</span>
+              <span>✓ 5 Test Shades</span>
               <span>✓ Visual Check</span>
             </div>
           </header>

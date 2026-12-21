@@ -68,10 +68,10 @@ export default function BurnInPreventionClient() {
         <article className="max-w-4xl mx-auto px-4 py-8">
           <header className="mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Burn-in Prevention: Protect OLED Displays from Image Retention
+              Burn-in Prevention: Moving Screensaver for Idle OLED Screens
             </h1>
             <p className="text-xl text-gray-600 mb-6">
-              A moving screensaver pattern that avoids a static image on idle OLED screens. It lowers risk but cannot prevent or reverse burn-in.
+              A moving pattern that avoids holding a static image on an idle OLED screen. It cannot guarantee protection or reverse burn-in; turning the screen off is at least as effective.
             </p>
 
             <button
@@ -83,8 +83,7 @@ export default function BurnInPreventionClient() {
 
             <div className="flex flex-wrap items-center gap-6 mt-6 text-sm text-gray-600">
               <span>✓ Moving Patterns</span>
-              <span>✓ OLED Protection</span>
-              <span>✓ Automated Refresh</span>
+              <span>✓ For Idle Screens</span>
               <span>✓ Runs in Your Browser</span>
             </div>
           </header>
@@ -95,7 +94,7 @@ export default function BurnInPreventionClient() {
             {/* CTA Section */}
             <section className="mb-12">
               <div className="bg-gradient-to-r from-red-600 to-orange-700 text-white rounded-2xl p-8 shadow-xl">
-                <h2 className="text-3xl font-bold mb-4">Start Protection Now</h2>
+                <h2 className="text-3xl font-bold mb-4">Start the Moving Pattern</h2>
                 <p className="text-red-100 mb-6 text-lg">
                   Run a free moving pattern while your OLED screen is idle.
                 </p>
@@ -111,7 +110,7 @@ export default function BurnInPreventionClient() {
             {/* Related Tools */}
             <section className="mb-12">
               <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                Related Display Protection
+                Related Display Tools
               </h2>
 
               <div className="grid md:grid-cols-3 gap-6">

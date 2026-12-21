@@ -22,9 +22,6 @@ export default function Contact() {
               >
                 contact@screentest.io
               </a>
-              <p className="text-sm text-blue-700 mt-2">
-                We typically respond within 24-48 hours
-              </p>
             </div>
 
             <div className="bg-green-50 rounded-lg p-6">
@@ -52,12 +49,6 @@ export default function Contact() {
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Frequently Asked</h2>
           <div className="space-y-4">
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-1">How long until I get a response?</h3>
-              <p className="text-gray-600 text-sm">
-                We aim to respond to all emails within 24-48 hours during business days.
-              </p>
-            </div>
             <div>
               <h3 className="font-semibold text-gray-900 mb-1">Do you offer technical support?</h3>
               <p className="text-gray-600 text-sm">

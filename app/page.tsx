@@ -37,6 +37,13 @@ export default function HomePage() {
       popular: true,
     },
     {
+      name: 'Stuck Pixel Test',
+      href: '/stuck-pixel-test',
+      description: 'Step through solid colors to find pixels stuck on one color.',
+      icon: '📌',
+      color: 'from-fuchsia-500 to-pink-600',
+    },
+    {
       name: 'Pixel Fixer',
       href: '/pixel-fixer',
       description: 'Attempt to revive stuck pixels with rapid color flashing.',
@@ -76,7 +83,7 @@ export default function HomePage() {
     {
       name: 'Burn-in Prevention',
       href: '/burn-in-prevention',
-      description: 'Prevent OLED burn-in with screen cycling tools.',
+      description: 'Moving pattern for idle OLED screens. No guarantee against burn-in.',
       icon: '🛡️',
       color: 'from-green-500 to-emerald-600',
     },
@@ -130,10 +137,10 @@ export default function HomePage() {
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="group bg-white rounded-xl border-2 border-gray-200 p-6 hover:border-blue-500 hover:shadow-xl transition"
+                className="group relative bg-white rounded-xl border-2 border-gray-200 p-6 hover:border-blue-500 hover:shadow-xl transition"
               >
                 {tool.popular && (
-                  <div className="text-xs bg-blue-600 text-white px-2 py-1 rounded-full w-max mb-3">
+                  <div className="absolute top-6 right-6 text-xs bg-blue-600 text-white px-2 py-1 rounded-full">
                     POPULAR
                   </div>
                 )}

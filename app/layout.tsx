@@ -2,26 +2,13 @@
 // Root layout with navigation menu, SEO, Fonts, and Correct Schema
 
 import type { Metadata } from 'next'
-import { Poppins, Inter } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import './globals.css'
 import ToolsMenu from '@/components/ToolsMenu'
 import Footer from '@/components/Footer'
 
-// Primary font: Poppins for headings
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-poppins',
-  display: 'swap',
-})
-
-// Secondary font: Inter for body text
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-})
+// one self-hosted variable font for the whole site
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://screentest.io'),
@@ -136,7 +123,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
+    <html lang="en" className={inter.variable}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -149,7 +136,7 @@ export default function RootLayout({
         />
       </head>
 
-      <body className={`min-h-screen bg-gray-50 ${inter.className}`}>
+      <body className="min-h-screen bg-brand-bg text-brand-ink">
         <ToolsMenu />
         <main>{children}</main>
         <Footer />

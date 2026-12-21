@@ -24,6 +24,15 @@ const deadpixeltestSchema1 = {
             "publisher": { "@id": "https://screentest.io/#organization" }
           }
 
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://screentest.io/' },
+    { '@type': 'ListItem', position: 2, name: 'Dead Pixel Test', item: 'https://screentest.io/dead-pixel-test' },
+  ],
+}
+
 export default function DeadPixelTestPage() {
   return (
     <>
@@ -36,6 +45,10 @@ export default function DeadPixelTestPage() {
         id="dead-pixel-test-schema-1"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(deadpixeltestSchema1) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
       <DeadPixelTestClient />
     </>

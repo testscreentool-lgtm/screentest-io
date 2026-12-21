@@ -21,11 +21,13 @@ const card = 'mb-12 bg-white rounded-xl p-6 md:p-8 shadow-lg'
 const h2 = 'text-2xl md:text-3xl font-bold text-gray-900 mb-4'
 const para = 'text-gray-700 leading-relaxed mb-4'
 
-export default function Article({ sections, faqs }: { sections: Section[]; faqs: Faq[] }) {
+// brand: the 2.0 panel style, for pages already moved to the new design
+export default function Article({ sections, faqs, brand }: { sections: Section[]; faqs: Faq[]; brand?: boolean }) {
+  const panel = brand ? 'mb-6 rounded-2xl border border-brand-line bg-white p-6 md:p-8' : card
   return (
     <>
       {sections.map((s) => (
-        <section key={s.h} className={card}>
+        <section key={s.h} className={panel}>
           <h2 className={h2}>{s.h}</h2>
           {s.p?.map((t) => <p key={t} className={para}>{t}</p>)}
           {s.list && (
@@ -50,7 +52,7 @@ export default function Article({ sections, faqs }: { sections: Section[]; faqs:
           {s.after?.map((t) => <p key={t} className={para}>{t}</p>)}
         </section>
       ))}
-      <section className={card}>
+      <section className={panel}>
         <h2 className={h2}>Frequently Asked Questions</h2>
         {faqs.map(([q, a]) => (
           <div key={q} className="mb-6 last:mb-0">

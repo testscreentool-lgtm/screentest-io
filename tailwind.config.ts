@@ -9,15 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        // Poppins for headings, buttons, navigation
-        'poppins': ['var(--font-poppins)', 'sans-serif'],
+        // older pages still use font-poppins; it now resolves to the brand font
+        'poppins': ['var(--font-inter)', 'sans-serif'],
         // Inter for body text, descriptions
         'inter': ['var(--font-inter)', 'sans-serif'],
         // Default sans falls back to Inter
         'sans': ['var(--font-inter)', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // You can add custom brand colors here if needed
+        brand: { bg: '#f4f6f9', ink: '#121826', muted: '#4c556b', line: '#dce1ea', blue: '#2446d8', teal: '#0a726d', rasp: '#b02a55', tint: '#e9edfc' },
       },
     },
   },

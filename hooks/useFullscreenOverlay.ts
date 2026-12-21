@@ -7,13 +7,32 @@ export function useFullscreenOverlay(open: boolean, close: () => void) {
   const closeRef = useRef(close)
   closeRef.current = close
 
+  // noted during render: some tools unmount the launch button as soon as the overlay opens
+  const openerRef = useRef<{ el: HTMLElement; index: number } | null>(null)
+  if (open && !openerRef.current && typeof document !== 'undefined') {
+    const el = document.activeElement as HTMLElement
+    openerRef.current = { el, index: Array.from(document.querySelectorAll('button')).indexOf(el as HTMLButtonElement) }
+  }
+
   useEffect(() => {
     if (!open) return
     // some phones have no element full screen: the overlay still covers the page
     document.documentElement.requestFullscreen?.().catch(() => {})
     document.body.style.overflow = 'hidden'
+    // keyboard focus moves into the overlay, stays there, and returns to the opener on close
+    const overlay = document.querySelector<HTMLElement>('div.fixed.inset-0')
+    if (overlay) {
+      overlay.tabIndex = -1
+      overlay.focus()
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeRef.current()
+      if (e.key !== 'Tab' || !overlay) return
+      e.preventDefault()
+      const items = Array.from(overlay.querySelectorAll<HTMLElement>('button, a[href], input, select'))
+      if (!items.length) return
+      const i = items.indexOf(document.activeElement as HTMLElement)
+      items[i < 0 ? (e.shiftKey ? items.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus()
     }
     const onChange = () => {
       if (!document.fullscreenElement) closeRef.current()
@@ -25,6 +44,9 @@ export function useFullscreenOverlay(open: boolean, close: () => void) {
       document.removeEventListener('fullscreenchange', onChange)
       document.body.style.overflow = ''
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+      const opener = openerRef.current
+      openerRef.current = null
+      if (opener) (opener.el.isConnected ? opener.el : document.querySelectorAll('button')[opener.index])?.focus()
     }
   }, [open])
 }

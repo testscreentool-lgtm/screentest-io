@@ -1,8 +1,6 @@
-// File: /app/page.tsx
-// Homepage showcasing all display testing tools
-
 import Link from 'next/link'
 import { Metadata } from 'next'
+import { families, familyInk, tools, ToolIcon } from '../components/tools'
 
 export const metadata: Metadata = {
   title: 'Screen Test - 13 Free Display Testing Tools',
@@ -10,157 +8,89 @@ export const metadata: Metadata = {
     'Test monitors, phones & TVs with 13 free tools including black screen, white screen & dead pixel tests. Check for display defects. No download.',
 }
 
-export default function HomePage() {
-  const tools = [
-    {
-      name: 'Black Screen Test',
-      href: '/black-screen',
-      description: 'Find bright dead pixels and backlight bleeding in seconds.',
-      icon: '⬛',
-      color: 'from-gray-900 to-gray-800',
-      popular: true,
-    },
-    {
-      name: 'White Screen Test',
-      href: '/white-screen',
-      description: 'Detect dark dead pixels and brightness uniformity issues.',
-      icon: '⬜',
-      color: 'from-gray-100 to-gray-200',
-      textDark: true,
-    },
-    {
-      name: 'Dead Pixel Test',
-      href: '/dead-pixel-test',
-      description: 'Cycle solid colors to spot dead and stuck pixels.',
-      icon: '🔍',
-      color: 'from-purple-600 to-indigo-600',
-      popular: true,
-    },
-    {
-      name: 'Stuck Pixel Test',
-      href: '/stuck-pixel-test',
-      description: 'Step through solid colors to find pixels stuck on one color.',
-      icon: '📌',
-      color: 'from-fuchsia-500 to-pink-600',
-    },
-    {
-      name: 'Pixel Fixer',
-      href: '/pixel-fixer',
-      description: 'Attempt to revive stuck pixels with rapid color flashing.',
-      icon: '🔧',
-      color: 'from-orange-500 to-red-500',
-      popular: true,
-    },
-    {
-      name: 'Color Test',
-      href: '/color-test',
-      description: 'Check RGB colors for tint and patches by eye.',
-      icon: '🎨',
-      color: 'from-pink-500 via-purple-500 to-indigo-500',
-    },
-    {
-      name: 'Brightness Test',
-      href: '/brightness-test',
-      description: 'Test brightness uniformity and backlight consistency.',
-      icon: '☀️',
-      color: 'from-yellow-400 to-orange-400',
-      textDark: true,
-    },
-    {
-      name: 'Contrast Test',
-      href: '/contrast-test',
-      description: 'Check black levels and gray steps by eye.',
-      icon: '◐',
-      color: 'from-gray-800 to-gray-900',
-    },
-    {
-      name: 'Monitor Test',
-      href: '/monitor-test',
-      description: 'Complete monitor diagnostics with test patterns.',
-      icon: '🖥️',
-      color: 'from-blue-500 to-cyan-500',
-    },
-    {
-      name: 'Burn-in Prevention',
-      href: '/burn-in-prevention',
-      description: 'Moving pattern for idle OLED screens. No guarantee against burn-in.',
-      icon: '🛡️',
-      color: 'from-green-500 to-emerald-600',
-    },
-    {
-      name: 'Refresh Rate Test',
-      href: '/refresh-rate-test',
-      description: 'Estimate the refresh rate your browser runs at.',
-      icon: '⚡',
-      color: 'from-violet-500 to-purple-600',
-    },
-    {
-      name: 'Response Time Test',
-      href: '/response-time-test',
-      description: 'Look for ghosting and motion blur.',
-      icon: '⏱️',
-      color: 'from-red-500 to-rose-600',
-    },
-    {
-      name: 'Screen Resolution',
-      href: '/screen-resolution',
-      description: 'See your resolution and calculate pixel density.',
-      icon: '📐',
-      color: 'from-teal-500 to-cyan-600',
-    },
-  ]
+const bars = ['#f2d43d', '#22b7b2', '#3aa765', '#d8588a', '#d9534a', '#3453cf']
+const grays = [8, 20, 32, 44, 56, 68, 80, 92]
 
+// the test card as a launcher: each region is a real link to a tool
+function TestCard() {
+  const region = 'cursor-pointer outline-none hover:brightness-90'
   return (
-    <div className="min-h-screen">
+    <svg viewBox="0 0 400 400" data-testcard="" role="group" aria-label="Test card. Choose an area to open a test." className="mx-auto block w-full max-w-[150px] sm:max-w-[200px] lg:max-w-[340px]">
+      <clipPath id="card"><circle cx="200" cy="200" r="188" /></clipPath>
+      <g clipPath="url(#card)">
+        <a href="/white-screen" aria-label="White screen test" className={region}><rect width="400" height="96" fill="#fff" /></a>
+        <a href="/color-test" aria-label="Color test" className={region}>{bars.map((c, i) => <rect key={c} x={i * 66.7} y="96" width="66.8" height="130" fill={c} />)}</a>
+        <a href="/contrast-test" aria-label="Contrast test" className={region}>{grays.map((l, i) => <rect key={l} x={i * 50} y="226" width="50.2" height="66" fill={`hsl(220 8% ${l}%)`} />)}</a>
+        <a href="/black-screen" aria-label="Black screen test" className={region}><rect y="292" width="400" height="108" fill="#0b0e14" /></a>
+      </g>
+      <circle cx="200" cy="200" r="194" fill="none" stroke="#121826" strokeWidth="10" />
+      <g pointerEvents="none" fontWeight="700" textAnchor="middle" className="text-[32px] lg:text-[18px]" aria-hidden="true">
+        <text x="200" y="66" fill="#121826">White screen</text>
+        <text x="200" y="345" fill="#fff">Black screen</text>
+      </g>
+    </svg>
+  )
+}
 
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">
-            Professional Display Testing Tools
-          </h1>
-          <p className="text-xl text-blue-100">
-            Free online tools to test monitors, laptops, phones and TVs for dead pixels and display defects.
+const button = 'flex min-h-[48px] flex-1 items-center justify-center rounded-[10px] border px-3 text-center text-[15px] font-semibold sm:flex-none sm:px-6 sm:text-base'
+
+export default function HomePage() {
+  return (
+    <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-10 lg:py-8">
+      <div className="self-start rounded-2xl border border-brand-line bg-white p-4 lg:sticky lg:top-24 lg:p-7">
+        <TestCard />
+        <p className="mt-5 hidden text-center text-brand-muted lg:block">Choose an area of the test card to open that test.</p>
+      </div>
+
+      <div>
+        <h1 className="mb-2 text-balance text-3xl font-extrabold sm:text-[38px]">
+          Free <span className="text-brand-blue">screen test</span> for <span className="text-brand-teal">your display</span>
+        </h1>
+        <p className="max-w-[60ch] text-brand-muted">
+          Free online tools to test monitors, laptops, phones and TVs for dead pixels and display defects.
+        </p>
+        <div className="mb-6 mt-4 flex gap-2.5">
+          <Link href="/monitor-test" className={`${button} border-brand-blue bg-brand-blue text-white hover:brightness-110`}>Run the monitor test</Link>
+          <Link href="/white-screen" className={`${button} border-brand-line bg-white text-brand-ink hover:bg-brand-bg`}>Open white screen</Link>
+        </div>
+
+        <section id="tools" aria-label="Screen testing tools">
+          {families.map((f) => (
+            <div key={f} id={f.toLowerCase()} className="grid scroll-mt-20 gap-1 border-t border-brand-line py-4 sm:grid-cols-[100px_minmax(0,1fr)] sm:gap-4">
+              <h2 className={`text-[17px] font-bold sm:pt-2.5 ${familyInk[f]}`}>{f === 'Pixels' ? 'Pixel' : f} tests</h2>
+              <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+                {tools.filter((t) => t.family === f).map((t) => (
+                  <li key={t.href}>
+                    <Link href={t.href} className="flex h-full items-center gap-3 rounded-[10px] px-2.5 py-2 hover:bg-white">
+                      <ToolIcon href={t.href} className="text-brand-blue" />
+                      <span>
+                        <span className="block font-semibold">{t.name}</span>
+                        <span className="block text-sm leading-snug text-brand-muted">{t.description}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        <section className="mt-8 rounded-2xl border border-brand-line bg-white p-6">
+          <h2 className="mb-3 text-[22px] font-bold">How do you <span className="text-brand-blue">test a screen</span>?</h2>
+          <p className="mb-3 text-brand-muted">
+            Clean the display, open a test in full screen and look closely. Your screen is the test pattern; no download or account is needed.
           </p>
-        </div>
-      </section>
-
-      {/* Tools Grid */}
-      <section id="tools" className="py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-10">
-            Complete Testing Suite
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tools.map((tool) => (
-              <Link
-                key={tool.href}
-                href={tool.href}
-                className="group relative bg-white rounded-xl border-2 border-gray-200 p-6 hover:border-blue-500 hover:shadow-xl transition"
-              >
-                {tool.popular && (
-                  <div className="absolute top-6 right-6 text-xs bg-blue-600 text-white px-2 py-1 rounded-full">
-                    POPULAR
-                  </div>
-                )}
-
-                <div className={`w-14 h-14 rounded-lg bg-gradient-to-br ${tool.color} flex items-center justify-center text-2xl mb-4 ${tool.textDark ? 'text-gray-800' : ''}`}>
-                  {tool.icon}
-                </div>
-
-                <h3 className="text-lg font-bold mb-2 group-hover:text-blue-600">
-                  {tool.name}
-                </h3>
-
-                <p className="text-gray-600 text-sm">
-                  {tool.description}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+          <ol className="list-decimal space-y-2 pl-5">
+            <li>Use the <Link href="/white-screen" className="text-brand-blue underline">white screen</Link> to find dark dots and uneven patches.</li>
+            <li>Use the <Link href="/black-screen" className="text-brand-blue underline">black screen</Link> in a dim room to find bright dots and backlight glow.</li>
+            <li>Run the <Link href="/dead-pixel-test" className="text-brand-blue underline">dead pixel test</Link> to step through solid colors.</li>
+            <li>Check motion with the <Link href="/response-time-test" className="text-brand-blue underline">response time test</Link> and <Link href="/refresh-rate-test" className="text-brand-blue underline">refresh rate test</Link>.</li>
+          </ol>
+          <p className="mt-3 text-brand-muted">
+            These are visual checks. A browser cannot measure brightness in nits, contrast ratio or response time in milliseconds.
+          </p>
+        </section>
+      </div>
     </div>
   )
 }

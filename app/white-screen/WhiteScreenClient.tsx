@@ -1,26 +1,28 @@
 'use client'
 
 import { useState } from 'react'
-import ToolPage, { primary, exitButton } from '../../components/ToolPage'
+import FieldControls from '../../components/FieldControls'
+import ToolPage, { primary } from '../../components/ToolPage'
+import Loupe from '../../components/Loupe'
 import { sections, faqs } from './content'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 
 export default function WhiteScreenClient() {
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [tap, setTap] = useState(true)
   useFullscreenOverlay(isFullscreen, () => setIsFullscreen(false))
   const start = () => setIsFullscreen(true)
 
   return (
     <>
       {isFullscreen && (
-        <div className="fixed inset-0 z-50 cursor-pointer bg-white" onClick={() => setIsFullscreen(false)}>
-          <button type="button" className={`absolute bottom-8 left-1/2 w-max -translate-x-1/2 opacity-75 hover:opacity-100 focus:opacity-100 ${exitButton}`}>
-            Click anywhere or press Esc to exit
-          </button>
+        <div className="ft-field cursor-pointer bg-white" onClick={() => tap && setIsFullscreen(false)}>
+          <FieldControls onExit={() => setIsFullscreen(false)} hint="Press Esc, or tap, to exit" tapToggle={{ value: tap, set: setTap }} />
         </div>
       )}
 
       <ToolPage
+        illustration={<Loupe />}
         href="/white-screen"
         title="White Screen Test: Detect Dark Dead Pixels"
         accent="White Screen"

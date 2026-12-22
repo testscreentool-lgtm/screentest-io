@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import ToolPage, { exitButton } from '../../components/ToolPage'
+import FieldControls from '../../components/FieldControls'
+import ToolPage from '../../components/ToolPage'
 import { sections, faqs } from './content'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 
@@ -25,8 +26,8 @@ export default function ColorTestPage() {
   return (
     <>
       {open && (
-        <div className={`fixed inset-0 z-50 ${color.bg}`}>
-          <button type="button" onClick={() => setOpen(false)} className={`absolute bottom-8 left-1/2 w-max -translate-x-1/2 ${exitButton}`}>Exit full screen (Esc)</button>
+        <div className={`ft-field ${color.bg}`}>
+          <FieldControls onExit={() => setOpen(false)} hint={`${color.name ?? 'Color'} screen. Press Esc to exit`} />
         </div>
       )}
 

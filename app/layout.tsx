@@ -3,12 +3,17 @@
 
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
+import './design.css'
 import ToolsMenu from '@/components/ToolsMenu'
 import Footer from '@/components/Footer'
 
 // one self-hosted variable font for the whole site
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+
+// Orbitron SemiBold (SIL OFL 1.1, see /licenses): small display labels and numerals only
+const display = localFont({ src: './fonts/Orbitron-SemiBold.ttf', weight: '600', variable: '--font-display', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://screentest.io'),
@@ -123,7 +128,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${display.variable}`}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -136,9 +141,10 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="min-h-screen bg-brand-bg text-brand-ink">
+      <body className="st min-h-screen bg-brand-bg text-brand-ink">
+        <a className="skip" href="#main">Skip to the content</a>
         <ToolsMenu />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

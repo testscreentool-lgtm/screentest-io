@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import ToolPage, { primary, exitButton } from '../../components/ToolPage'
+import FieldControls from '../../components/FieldControls'
+import ToolPage, { primary } from '../../components/ToolPage'
 import { sections, faqs } from './content'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 
@@ -24,18 +25,14 @@ export default function BrightnessTestClient() {
   return (
     <>
       {open && (
-        <div className="fixed inset-0 z-50" style={{ backgroundColor: `hsl(0 0% ${level}%)` }}>
-          <div className="absolute left-0 right-0 top-4 flex flex-col items-center gap-4 px-4">
-            <div className="rounded-lg bg-black/80 px-6 py-3 text-white">
-              <p className="text-lg font-semibold">{shades[level].desc}</p>
-              <p className="text-sm text-gray-300">{shades[level].use}</p>
-            </div>
-            <div className="flex max-w-full items-center gap-4 rounded-lg bg-black/80 px-6 py-4">
-              <input type="range" aria-label="Test shade level" min="0" max="100" step="25" value={level} onChange={(e) => setLevel(Number(e.target.value) as BrightnessLevel)} className="w-40 sm:w-64" />
-              <span className="min-w-[5rem] font-mono text-sm text-white">{level}% shade</span>
-            </div>
-            <button type="button" onClick={() => setOpen(false)} className={exitButton}>Exit test (Esc)</button>
-          </div>
+        <div className="ft-field" style={{ backgroundColor: `hsl(0 0% ${level}%)` }}>
+          <FieldControls onExit={() => setOpen(false)} hint={`${shades[level].desc}. ${shades[level].use}. Esc to exit`}>
+            <label>
+              <span className="st-sr">Test shade level</span>
+              <input type="range" aria-label="Test shade level" min="0" max="100" step="25" value={level} onChange={(e) => setLevel(Number(e.target.value) as BrightnessLevel)} className="w-32 sm:w-52" />
+              <span className="font-mono">{level}%</span>
+            </label>
+          </FieldControls>
         </div>
       )}
 

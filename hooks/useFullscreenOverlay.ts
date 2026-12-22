@@ -20,10 +20,14 @@ export function useFullscreenOverlay(open: boolean, close: () => void) {
     document.documentElement.requestFullscreen?.().catch(() => {})
     document.body.style.overflow = 'hidden'
     // keyboard focus moves into the overlay, stays there, and returns to the opener on close
-    const overlay = document.querySelector<HTMLElement>('div.fixed.inset-0')
+    const overlay = document.querySelector<HTMLElement>('.ft-field')
     if (overlay) {
+      // dialog semantics for every full-screen field (a name taken from the page heading if none is set)
+      if (!overlay.getAttribute('role')) overlay.setAttribute('role', 'dialog')
+      overlay.setAttribute('aria-modal', 'true')
+      if (!overlay.getAttribute('aria-label')) overlay.setAttribute('aria-label', `${document.querySelector('h1')?.textContent ?? 'Display test'} (full screen)`)
       overlay.tabIndex = -1
-      overlay.focus()
+      overlay.focus({ preventScroll: true })
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeRef.current()

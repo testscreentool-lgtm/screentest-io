@@ -5,7 +5,7 @@ export default function Terms() {
   return (
     <div className="min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h1 className="text-3xl sm:text-[38px] font-extrabold mb-6"><span className="text-brand-rasp">Terms</span> of Service</h1>
+        <h1 className="text-3xl sm:text-[38px] font-extrabold mb-6"><em className="gr">Terms</em> of Service</h1>
         <p className="text-brand-muted mb-8">Last updated: January 2026</p>
         
         <div className="prose prose-lg max-w-none space-y-8 bg-white rounded-2xl border border-brand-line p-8">

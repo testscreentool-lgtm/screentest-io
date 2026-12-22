@@ -1,3 +1,7 @@
+import Link from 'next/link'
+import Reveal from './Reveal'
+import { tools } from './tools'
+
 export type Faq = [question: string, answer: string]
 export type Section = {
   h: string
@@ -17,48 +21,73 @@ export const faqSchema = (faqs: Faq[]) => ({
   })),
 })
 
-const panel = 'mb-6 rounded-2xl border border-brand-line bg-white p-6 md:p-8'
-const h2 = 'text-2xl md:text-3xl font-bold text-gray-900 mb-4'
-const para = 'text-gray-700 leading-relaxed mb-4'
+export const slug = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48)
 
-export default function Article({ sections, faqs }: { sections: Section[]; faqs: Faq[] }) {
+// "Use" cells that name a tool become links ("White screen" -> /white-screen)
+const toolHref = (label: string) => {
+  const k = label.toLowerCase().replace('colour', 'color')
+  return tools.find((t) => t.name.toLowerCase().replace(' test', '') === k || t.name.toLowerCase() === k || t.short.toLowerCase() === k)?.href
+}
+
+function Table({ s }: { s: Section }) {
+  const t = s.table!
+  return (
+    <div className="tw" tabIndex={0} role="region" aria-label={s.h}>
+      <table className="diag" role="table">
+        <thead role="rowgroup"><tr role="row">{t.head.map((h) => <th key={h} scope="col" role="columnheader">{h}</th>)}</tr></thead>
+        <tbody role="rowgroup">
+          {t.rows.map((r) => <tr key={r[0]} role="row">{r.map((c, i) => <td key={i} role="cell" data-label={t.head[i]}>{c}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+// a two-column "look for / use" table reads better as choices that link to the right test
+function Choices({ s }: { s: Section }) {
+  const t = s.table!
+  return (
+    <ul className="vs">
+      {t.rows.map(([look, use]) => {
+        const href = toolHref(use)
+        return (
+          <li key={look}>
+            <span className="lf"><b>{t.head[0]}</b>{look}</span>
+            {href ? <Link className="use" href={href}><b>{t.head[1]}</b>{use}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link> : <span className="use"><b>{t.head[1]}</b>{use}</span>}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+const kicker = (s: Section, i: number) => (i === 0 ? 'Overview' : s.table ? 'Reference' : s.list ? 'Method' : 'Guide')
+
+export default function Article({ sections, faqs, inject }: { sections: Section[]; faqs: Faq[]; inject?: { after: number; node: React.ReactNode } }) {
   return (
     <>
-      {sections.map((s) => (
-        <section key={s.h} className={panel}>
-          <h2 className={h2}>{s.h}</h2>
-          {s.p?.map((t) => <p key={t} className={para}>{t}</p>)}
-          {s.list && (
-            <ul className="list-disc pl-6 space-y-2 text-gray-700 mb-4">
-              {s.list.map((t) => <li key={t}>{t}</li>)}
-            </ul>
-          )}
-          {s.table && (
-            <div className="overflow-x-auto mb-4" tabIndex={0} role="region" aria-label={s.h}>
-              <table className="w-full text-left text-gray-700 border-collapse">
-                <thead>
-                  <tr>{s.table.head.map((t) => <th key={t} scope="col" className="border-b-2 border-gray-300 p-2">{t}</th>)}</tr>
-                </thead>
-                <tbody>
-                  {s.table.rows.map((r) => (
-                    <tr key={r[0]}>{r.map((t, i) => <td key={i} className="border-b border-gray-200 p-2 align-top">{t}</td>)}</tr>
-                  ))}
-                </tbody>
-              </table>
+      {sections.map((s, i) => (
+        <div key={s.h}>
+          <Reveal as="section" className="ed" id={slug(s.h)}>
+            <div className="edh"><span className="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><p className="kick">{kicker(s, i)}</p><h2>{s.h}</h2></div>
+            <div className="edb">
+              {s.p?.map((t, k) => <p key={t} className={i === 0 && k === 0 ? 'lede' : undefined}>{t}</p>)}
+              {s.list && <ol className={`steps2 ${s.list.length > 4 ? 'rail' : 'grid4'}`}>{s.list.map((t) => <li key={t}>{t}</li>)}</ol>}
+              {s.table && (s.table.head.length === 2 && /^use$/i.test(s.table.head[1]) ? <Choices s={s} /> : <Table s={s} />)}
+              {s.after?.map((t) => <p key={t}>{t}</p>)}
             </div>
-          )}
-          {s.after?.map((t) => <p key={t} className={para}>{t}</p>)}
-        </section>
+          </Reveal>
+          {inject && inject.after === i + 1 && inject.node}
+        </div>
       ))}
-      <section className={panel}>
-        <h2 className={h2}>Frequently Asked Questions</h2>
-        {faqs.map(([q, a]) => (
-          <div key={q} className="mb-6 last:mb-0">
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">{q}</h3>
-            <p className="text-gray-700 leading-relaxed">{a}</p>
-          </div>
-        ))}
-      </section>
+      <Reveal as="section" className="ed faq" id="faq">
+        <div className="edh"><span className="num" aria-hidden="true">{String(sections.length + 1).padStart(2, '0')}</span><p className="kick">Quick answers</p><h2>Frequently Asked <em className="gt">Questions</em></h2></div>
+        <div className="edb">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="qa"><summary><h3>{q}</h3><span className="pm" aria-hidden="true" /></summary><p>{a}</p></details>
+          ))}
+        </div>
+      </Reveal>
     </>
   )
 }

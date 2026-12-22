@@ -5,7 +5,7 @@ export default function About() {
   return (
     <div className="min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h1 className="text-3xl sm:text-[38px] font-extrabold mb-6">About <span className="text-brand-blue">ScreenTest</span>.io</h1>
+        <h1 className="text-3xl sm:text-[38px] font-extrabold mb-6">About <em className="gb">ScreenTest.io</em></h1>
         
         <div className="prose prose-lg max-w-none space-y-6">
           <p className="text-xl text-brand-muted leading-relaxed">

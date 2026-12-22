@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <div className="min-h-screen">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h1 className="text-3xl sm:text-[38px] font-extrabold mb-6"><span className="text-brand-teal">Contact</span> Us</h1>
+        <h1 className="text-3xl sm:text-[38px] font-extrabold mb-6"><em className="gt">Contact</em> Us</h1>
         
         <div className="bg-white rounded-2xl border border-brand-line p-8 mb-8">
           <p className="text-lg text-brand-muted mb-8">

@@ -1,7 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import FieldControls from '../../components/FieldControls'
 import ToolPage, { primary } from '../../components/ToolPage'
+import Loupe from '../../components/Loupe'
 import { sections, faqs } from './content'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 
@@ -63,45 +65,16 @@ export default function DeadPixelTestClient() {
           role="dialog"
           aria-modal="true"
           aria-label="Dead pixel test"
-          className="fixed inset-0 z-50 cursor-pointer"
+          className="ft-field cursor-pointer"
           style={{ backgroundColor: colors[currentColorIndex].value }}
           onClick={handleFullscreenClick}
         >
-          {/* Instructions Overlay */}
-          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-80 px-6 py-3 rounded-lg">
-            <p className="text-white font-medium text-center">
-              {colors[currentColorIndex].name} • {colors[currentColorIndex].description}
-            </p>
-          </div>
-
-          {/* Navigation Instructions */}
-          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-80 px-6 py-3 rounded-lg">
-            <p className="text-white font-medium text-center text-sm">
-              Click or → Arrow for next color • Press <kbd className="bg-gray-600 px-2 py-1 rounded">ESC</kbd> to exit
-            </p>
-          </div>
-
-          {/* Color Counter */}
-          <div className="absolute top-4 right-4 bg-black bg-opacity-80 px-4 py-2 rounded-lg">
-            <p className="text-white font-bold">
-              {currentColorIndex + 1} / {colors.length}
-            </p>
-          </div>
-
-          {/* Exit Button */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation()
-              exitFullscreen()
-            }}
-            className="absolute bottom-4 right-4 bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors"
-          >
-            Exit Test
-          </button>
+          <FieldControls onExit={exitFullscreen} hint={`${colors[currentColorIndex].name} · ${currentColorIndex + 1} of ${colors.length} · click or → for the next color · Esc to exit`} />
         </div>
       )}
 
       <ToolPage
+        illustration={<Loupe />}
         href="/dead-pixel-test"
         title="Dead Pixel Test Tool"
         accent="Dead Pixel"

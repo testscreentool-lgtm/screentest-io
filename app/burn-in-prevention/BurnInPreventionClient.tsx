@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import ToolPage, { primary, exitButton } from '../../components/ToolPage'
+import FieldControls from '../../components/FieldControls'
+import ToolPage, { primary } from '../../components/ToolPage'
 import { sections, faqs } from './content'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 
@@ -41,7 +42,7 @@ export default function BurnInPreventionClient() {
   return (
     <>
       {isRunning && (
-        <div className="fixed inset-0 z-50 bg-black">
+        <div className="ft-field bg-black">
           <div 
             className="absolute w-24 h-24 rounded-lg opacity-60"
             style={{ 
@@ -52,14 +53,7 @@ export default function BurnInPreventionClient() {
               boxShadow: `0 0 40px ${colors[colorIndex]}`
             }}
           />
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-            <button
-              onClick={stopPrevention}
-              className={exitButton}
-            >
-              Stop Burn-in Prevention
-            </button>
-          </div>
+          <FieldControls onExit={stopPrevention} hint="Moving pattern running. Press Esc to stop" />
         </div>
       )}
 

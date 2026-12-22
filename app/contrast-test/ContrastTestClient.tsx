@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import ToolPage, { primary, exitButton } from '../../components/ToolPage'
+import FieldControls from '../../components/FieldControls'
+import ToolPage, { primary } from '../../components/ToolPage'
 import { sections, faqs } from './content'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 
@@ -10,6 +11,7 @@ type TestPattern = 'black-white' | 'gray-scale' | 'checkerboard' | 'gradient' | 
 export default function ContrastTestClient() {
   const [testPattern, setTestPattern] = useState<TestPattern>('black-white')
   const [showFullscreen, setShowFullscreen] = useState(false)
+  const [tap, setTap] = useState(true)
   useFullscreenOverlay(showFullscreen, () => setShowFullscreen(false))
 
   const patterns = {
@@ -110,9 +112,9 @@ export default function ContrastTestClient() {
   return (
     <>
       {showFullscreen && (
-        <div className="fixed inset-0 z-50 cursor-pointer" onClick={() => setShowFullscreen(false)}>
+        <div className="ft-field cursor-pointer" onClick={() => tap && setShowFullscreen(false)}>
           {renderPattern()}
-          <button type="button" className={`absolute bottom-4 right-4 ${exitButton}`}>Exit (Esc)</button>
+          <FieldControls onExit={() => setShowFullscreen(false)} hint="Press Esc, or tap, to exit" tapToggle={{ value: tap, set: setTap }} />
         </div>
       )}
 

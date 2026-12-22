@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import FieldControls from '../../components/FieldControls'
 import ToolPage, { primary } from '../../components/ToolPage'
+import Loupe from '../../components/Loupe'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
 import { sections, faqs } from './content'
 
@@ -22,7 +24,7 @@ export default function StuckPixelClient() {
   return (
     <>
       {open && (
-        <div className="fixed inset-0 z-50" style={{ background: colors[index][1] }}>
+        <div className="ft-field" style={{ background: colors[index][1] }}>
           <button
             type="button"
             autoFocus
@@ -34,13 +36,12 @@ export default function StuckPixelClient() {
               if (e.key === 'ArrowLeft') step(-1)
             }}
           />
-          <p className="pointer-events-none absolute bottom-6 left-1/2 w-max max-w-[92vw] -translate-x-1/2 rounded-lg bg-gray-800 px-4 py-2 text-center text-sm text-white">
-            {colors[index][0]} · click or arrow keys for next color · Esc to exit
-          </p>
+          <FieldControls onExit={() => setOpen(false)} hint={`${colors[index][0]} · click or arrow keys for the next color · Esc to exit`} />
         </div>
       )}
 
       <ToolPage
+        illustration={<Loupe />}
         href="/stuck-pixel-test"
         title="Stuck Pixel Test"
         accent="Stuck Pixel"

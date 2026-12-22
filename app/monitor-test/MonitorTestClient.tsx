@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import FieldControls from '../../components/FieldControls'
 import ToolPage, { primary } from '../../components/ToolPage'
 import { sections, faqs } from './content'
 import { useFullscreenOverlay } from '../../hooks/useFullscreenOverlay'
@@ -36,7 +37,7 @@ export default function MonitorTestClient() {
   }
 
   const renderTestScreen = () => {
-    const baseClasses = "fixed inset-0 z-50 flex items-center justify-center"
+    const baseClasses = "ft-field flex items-center justify-center"
     
     switch (testMode) {
       case 'black':
@@ -193,25 +194,10 @@ function TestInstructions({ title, description, onNext, onExit, dark = false }: 
   const buttonBg = dark ? 'bg-gray-900' : 'bg-white'
   const buttonText = dark ? 'text-white' : 'text-black'
   
+  void dark
   return (
-    <div className={`absolute bottom-8 w-max max-w-[92vw] left-1/2 transform -translate-x-1/2 ${bgColor} bg-opacity-90 px-8 py-4 rounded-lg max-w-2xl`}>
-      <h3 className={`text-xl font-bold mb-2 ${textColor}`}>{title}</h3>
-      <p className={`${textColor} mb-4`}>{description}</p>
-      <div className="flex justify-center gap-4">
-        <button
-          onClick={onNext}
-          className={`${buttonBg} ${buttonText} px-6 py-2 rounded font-semibold hover:opacity-90 transition-opacity`}
-        >
-          Next Test →
-        </button>
-        <button
-          onClick={onExit}
-          className="bg-red-600 text-white px-6 py-2 rounded font-semibold hover:bg-red-700 transition-colors"
-        >
-          Exit
-        </button>
-      </div>
-      <p className={`text-sm ${textColor} mt-2 opacity-75`}>Press ESC to exit anytime</p>
-    </div>
+    <FieldControls onExit={onExit} hint={`${title}: ${description}. Esc to exit`}>
+      <button type="button" onClick={onNext}>Next test →</button>
+    </FieldControls>
   )
 }

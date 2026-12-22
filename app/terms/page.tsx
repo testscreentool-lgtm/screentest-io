@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { pageMeta } from '../../components/pageMeta'
 import { EMAIL_CONFIRMED, Mail } from '../../components/siteContact'
-export const metadata = pageMeta('/terms', "Terms of Service", "Terms for using the free ScreenTest.io display testing tools, including health and safety notes.")
+export const metadata = pageMeta('/terms', "Terms of Service", "Terms for using the free ScreenTest.io display testing tools, including health and safety notes, accuracy limits and warranty guidance.")
 
 export default function Terms() {
   return (

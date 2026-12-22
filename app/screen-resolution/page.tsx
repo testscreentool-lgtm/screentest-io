@@ -6,7 +6,7 @@ import { pageMeta } from '../../components/pageMeta'
 import { appSchema } from '../../components/appSchema'
 
 // P3 FIX: Added openGraph and twitter metadata
-export const metadata = pageMeta('/screen-resolution', "Screen Resolution Test: Check Resolution & Pixel Density | Free Tool", "Instantly see your screen resolution and pixel ratio, and work out pixel density from your screen size. Free, no download.")
+export const metadata = pageMeta('/screen-resolution', "Screen Resolution Test: Check Resolution & PPI", "Run a screen resolution test: see your screen resolution and pixel ratio, and work out pixel density from your screen size. Free, no download.")
 
 
 

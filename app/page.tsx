@@ -10,7 +10,7 @@ import Reveal from '../components/Reveal'
 export const metadata: Metadata = {
   title: 'Screen Test - 13 Free Display Testing Tools',
   description:
-    'Test monitors, phones & TVs with 13 free tools including black screen, white screen & dead pixel tests. Check for display defects. No download.',
+    'Free online screen test: 13 tools to check a monitor, phone or TV for dead pixels, color, black and white screen and refresh rate problems. No download.',
 }
 
 const heading: Record<string, React.ReactNode> = {

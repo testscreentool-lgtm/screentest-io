@@ -77,9 +77,9 @@ export default function PixelFixerClient() {
 
       <ToolPage
         href="/pixel-fixer"
-        title="Pixel Fixer Tool"
+        title="Stuck Pixel Fix: Pixel Fixer Tool"
         accent="Pixel Fixer"
-        lead="Step a colour patch over a stuck pixel, one change at a time and with no rapid flashing. It cannot repair dead pixels and there is no guarantee."
+        lead="A stuck pixel fix to try in your browser: step a colour patch over the pixel, one change at a time and with no rapid flashing. It cannot repair dead pixels and there is no guarantee."
         limits={[
           'It cannot repair dead pixels, lines, cracks or backlight faults.',
           'There is no dependable success rate, and a pixel that recovers may stick again.',

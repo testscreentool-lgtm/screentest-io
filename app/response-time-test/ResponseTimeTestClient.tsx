@@ -108,7 +108,7 @@ export default function ResponseTimeTestClient() {
       href="/response-time-test"
       title="Response Time Test"
       accent="Response Time"
-      lead="Moving shapes to help you see ghosting and motion blur and compare overdrive settings. A visual check, not a millisecond measurement."
+      lead="Run a monitor response time test by eye: moving shapes to help you see ghosting and motion blur and compare overdrive settings. A visual check, not a millisecond measurement."
       limits={[
         'It does not measure response time in milliseconds.',
         'Some blur comes from how your eyes track a sample-and-hold screen, not from slow pixels.',

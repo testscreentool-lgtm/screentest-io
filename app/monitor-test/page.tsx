@@ -6,7 +6,7 @@ import { pageMeta } from '../../components/pageMeta'
 import { appSchema } from '../../components/appSchema'
 
 // P2 FIX: Removed "2025" from title
-export const metadata = pageMeta('/monitor-test', "Monitor Test: Complete 8-in-1 Display Testing Suite", "Check a new or used monitor step by step: pixels, backlight, color, sharpness and motion. Free online monitor test.")
+export const metadata = pageMeta('/monitor-test', "Monitor Test: 8-in-1 Display Testing Suite", "Check a new or used monitor step by step with this free online monitor test: pixels, backlight, color, sharpness and motion.")
 
 const schemaData = buildFaqSchema(faqs)
 

@@ -6,7 +6,7 @@ import { pageMeta } from '../../components/pageMeta'
 import { appSchema } from '../../components/appSchema'
 
 // P3 FIX: Added openGraph and twitter metadata
-export const metadata = pageMeta('/color-test', "RGB Test: Monitor Color Test Online", "Full-screen RGB, CMY and gray patterns to check your monitor colors by eye. Free color test for screens, no download.")
+export const metadata = pageMeta('/color-test', "RGB Test: Monitor Color Test Online", "Run an RGB test with full-screen red, green, blue, CMY and gray patterns to check monitor colors by eye. Free color test, no download.")
 
 
 

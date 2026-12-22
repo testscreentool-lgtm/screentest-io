@@ -35,7 +35,7 @@ export default function ColorTestPage() {
         href="/color-test"
         title="RGB Color Test: Visual Monitor Color Check"
         accent="RGB Color Test"
-        lead="View 9 full-screen colors (RGB, CMY, black, white and gray) and check them by eye for tint and patches. It does not measure accuracy."
+        lead="Run an RGB test: view 9 full-screen colors (RGB, CMY, black, white and gray) and check them by eye for tint and patches. It does not measure accuracy."
         limits={[
           'It does not measure color accuracy or Delta E, and it cannot calibrate your screen. That needs a colorimeter.',
           'Night light, adaptive color and vivid picture modes change what you see.',

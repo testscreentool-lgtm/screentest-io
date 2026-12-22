@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { pageMeta } from '../../components/pageMeta'
 import { ToolIcon, tools } from '../../components/tools'
 
-export const metadata = pageMeta('/guides', "Display Testing Guides & Articles", "Short guides to dead pixels, color, refresh rate and OLED burn-in, each linked to the matching free tool.")
+export const metadata = pageMeta('/guides', "Display Testing Guides & Articles", "Short guides to dead pixels, color, refresh rate and OLED burn-in, each linked to the matching free tool. Use them to read your test results.")
 
 export default function GuidesPage() {
   // each guide is the matching tool page

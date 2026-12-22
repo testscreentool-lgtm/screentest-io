@@ -24,7 +24,7 @@ export default function WhiteScreenClient() {
       <ToolPage
         illustration={<Loupe />}
         href="/white-screen"
-        title="White Screen Test: Detect Dark Dead Pixels"
+        title="White Screen Test: Full Screen White Background"
         accent="White Screen"
         lead="Spot dark dead pixels, uneven brightness and tint in full screen."
         limits={[

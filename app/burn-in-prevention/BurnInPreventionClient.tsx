@@ -59,9 +59,9 @@ export default function BurnInPreventionClient() {
 
       <ToolPage
         href="/burn-in-prevention"
-        title="Burn-in Prevention: Moving Screensaver for Idle OLED Screens"
-        accent="Burn-in Prevention"
-        lead="A moving pattern that avoids holding a static image on an idle OLED screen. It cannot guarantee protection or reverse burn-in; turning the screen off is at least as effective."
+        title="Screen Burn-In Test and Prevention for OLED"
+        accent="Burn-In Test"
+        lead="How to run a screen burn-in test by eye with a solid gray or white screen, plus a moving pattern that avoids holding a static image on an idle OLED screen. It cannot guarantee protection or reverse burn-in; turning the screen off is at least as effective."
         limits={[
           'It cannot guarantee that burn-in will not happen.',
           'It cannot reverse burn-in or show how worn your panel is.',

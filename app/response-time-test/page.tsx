@@ -5,7 +5,7 @@ import { pageMeta } from '../../components/pageMeta'
 import { appSchema } from '../../components/appSchema'
 
 // P2 FIX: Removed "2025" from title
-export const metadata = pageMeta('/response-time-test', "Response Time Test: Monitor Ghosting & Motion Blur Test", "Moving UFO patterns to spot ghosting and motion blur and compare overdrive settings. A visual test, not a lab measurement.")
+export const metadata = pageMeta('/response-time-test', "Response Time Test: Monitor Ghosting & Motion Blur Test", "Run a monitor response time test with moving UFO patterns to spot ghosting and motion blur and compare overdrive settings. A visual test, not a lab measurement.")
 
 
 

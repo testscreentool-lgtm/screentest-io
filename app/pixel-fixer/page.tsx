@@ -3,7 +3,7 @@ import { faqSchema as buildFaqSchema } from '../../components/Article'
 import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
 
-export const metadata = pageMeta('/pixel-fixer', "Pixel Fixer Tool: Try to Fix Stuck Pixels Online | Free Tool", "Step a colour patch over a stuck pixel, with no rapid flashing. It cannot repair dead pixels. Free, in your browser.")
+export const metadata = pageMeta('/pixel-fixer', "Pixel Fixer: Stuck Pixel Fix Tool Online", "Try a stuck pixel fix online: step a colour patch over the pixel with no rapid flashing. It cannot repair dead pixels and is not guaranteed.")
 
 
 

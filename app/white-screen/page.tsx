@@ -4,7 +4,7 @@ import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
 import { appSchema } from '../../components/appSchema'
 
-export const metadata = pageMeta('/white-screen', "White Screen Test: Detect Dark Dead Pixels | Free Tool", "Show a pure white full screen to spot dark pixels, dirt and uneven backlight on monitors, phones and TVs. Free and instant.")
+export const metadata = pageMeta('/white-screen', "White Screen Test: Full Screen White Background", "Show a pure white full screen to spot dark pixels, dirt and uneven backlight on monitors, phones and TVs. Free and instant.")
 
 
 

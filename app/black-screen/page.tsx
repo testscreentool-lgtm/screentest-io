@@ -5,7 +5,7 @@ import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
 import { appSchema } from '../../components/appSchema'
 
-export const metadata = pageMeta('/black-screen', "Black Screen Test: Full Screen Online", "Show a pure black full screen to check backlight bleed, OLED uniformity and bright stuck pixels. Free, instant, no download.")
+export const metadata = pageMeta('/black-screen', "Black Screen Test: Full Screen Online", "Run a black screen test in full screen to check backlight bleed, OLED uniformity and bright stuck pixels. Free, instant, no download.")
 
 
 

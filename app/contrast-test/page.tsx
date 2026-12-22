@@ -4,7 +4,7 @@ import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
 import { appSchema } from '../../components/appSchema'
 
-export const metadata = pageMeta('/contrast-test', "Contrast Test: Monitor Contrast Ratio & Gamma Testing", "Check black levels, gray steps and gamma with free test patterns. See what good contrast looks like on IPS, VA and OLED.")
+export const metadata = pageMeta('/contrast-test', "Contrast Test: Monitor Contrast Ratio & Gamma", "Run a contrast test with free patterns: check black levels, gray steps and gamma, and see what good contrast looks like on IPS, VA and OLED.")
 
 
 

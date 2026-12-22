@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { pageMeta } from '../../components/pageMeta'
 import { EMAIL_CONFIRMED, Mail } from '../../components/siteContact'
-export const metadata = pageMeta('/privacy', "Privacy Policy", "What ScreenTest.io collects, which services it uses and the choices you have.")
+export const metadata = pageMeta('/privacy', "Privacy Policy", "What ScreenTest.io collects, which services it uses and the choices you have: no accounts, no tracking cookies, no analytics scripts.")
 
 export default function Privacy() {
   return (

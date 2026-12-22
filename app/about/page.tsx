@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { pageMeta } from '../../components/pageMeta'
 import { EMAIL_CONFIRMED, Mail } from '../../components/siteContact'
-export const metadata = pageMeta('/about', "About ScreenTest.io – Free Monitor & Display Testing Tools", "How the ScreenTest.io display tests work, what they can and cannot tell you, and how to report a mistake or contact us.")
+export const metadata = pageMeta('/about', "About ScreenTest.io: How Our Display Tests Work", "How the ScreenTest.io display tests work, what they can and cannot tell you, and how to report a mistake or contact us.")
 export default function About() {
   return (
     <div className="min-h-screen">

@@ -1,6 +1,8 @@
 import { pageMeta } from '../../components/pageMeta'
 import { EMAIL_CONFIRMED, Mail } from '../../components/siteContact'
-export const metadata = pageMeta('/contact', "Contact ScreenTest.io – Support & Feedback", "Contact ScreenTest.io with feedback, bug reports or questions about the free screen testing tools.")
+const CONTACT_DESC = 'Contact ScreenTest.io with feedback, bug reports or questions about the free screen testing tools.'
+// the notice is removed automatically once the address is confirmed
+export const metadata = pageMeta('/contact', "Contact ScreenTest.io – Support & Feedback", EMAIL_CONFIRMED ? CONTACT_DESC : CONTACT_DESC + ' The contact address is being set up.')
 
 export default function Contact() {
   return (

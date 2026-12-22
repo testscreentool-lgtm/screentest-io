@@ -3,7 +3,7 @@ import { faqSchema as buildFaqSchema } from '../../components/Article'
 import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
 
-export const metadata = pageMeta('/dead-pixel-test', "Dead Pixel Test – Free Online Screen Checker", "Cycle solid colors in full screen to find dead or stuck pixels on any monitor, laptop, phone or TV. Free, no download.")
+export const metadata = pageMeta('/dead-pixel-test', "Dead Pixel Test – Free Online Screen Checker", "Run a dead pixel test: cycle solid colors in full screen to find dead or stuck pixels on any monitor, laptop, phone or TV. Free, no download.")
 
 
 

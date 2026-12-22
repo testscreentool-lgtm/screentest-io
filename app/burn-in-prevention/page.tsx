@@ -6,7 +6,7 @@ import { pageMeta } from '../../components/pageMeta'
 import { appSchema } from '../../components/appSchema'
 
 // P3 FIX: Added twitter metadata (was missing)
-export const metadata = pageMeta('/burn-in-prevention', "Burn-in Prevention for OLED Screens | Free Screensaver Tool", "Moving screensaver pattern and practical settings for OLED screens. It cannot guarantee protection or reverse existing burn-in.")
+export const metadata = pageMeta('/burn-in-prevention', "Screen Burn-In Test and Prevention for OLED", "Screen burn-in test and prevention for OLED displays: how to check by eye, plus a moving screensaver pattern and practical settings. It cannot reverse burn-in.")
 
 
 

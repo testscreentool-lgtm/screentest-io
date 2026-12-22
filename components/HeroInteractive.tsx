@@ -31,6 +31,7 @@ function paint(cv: HTMLCanvasElement | null, name: string) {
 export default function HeroInteractive() {
   const [cur, setCur] = useState(0)
   const [open, setOpen] = useState(false)
+  const last = useRef(0)
   const [size, setSize] = useState<{ w: number; h: number } | null>(null)
   const stage = useRef<HTMLCanvasElement>(null), field = useRef<HTMLCanvasElement>(null)
   const set = useCallback((i: number) => setCur((i + P.length) % P.length), [])
@@ -44,9 +45,8 @@ export default function HeroInteractive() {
   }, [cur, open])
   useEffect(() => {
     if (!open) return
-    let last = 0
     // WCAG 2.3.1: at most 3 changes a second, and held keys do not repeat
-    const k = (e: KeyboardEvent) => { if (e.repeat || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const t = Date.now(); if (t - last < 340) return; last = t; set(cur + (e.key === 'ArrowRight' ? 1 : -1)) }
+    const k = (e: KeyboardEvent) => { if (e.repeat || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const t = Date.now(); if (t - last.current < 340) return; last.current = t; set(cur + (e.key === 'ArrowRight' ? 1 : -1)) }
     addEventListener('keydown', k); return () => removeEventListener('keydown', k)
   }, [open, cur, set])
 

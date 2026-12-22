@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import FieldControls from '../../components/FieldControls'
 import ToolPage, { primary } from '../../components/ToolPage'
 import { sections, faqs } from './content'
@@ -26,7 +26,12 @@ export default function MonitorTestClient() {
     setTestMode('menu')
   }
 
+  const lastNext = useRef(0)
   const nextTest = () => {
+    // at most 3 pattern changes a second (WCAG 2.3.1)
+    const t = performance.now()
+    if (t - lastNext.current < 340) return
+    lastNext.current = t
     const testOrder: TestMode[] = ['black', 'white', 'red', 'green', 'blue', 'gradient', 'text', 'grid']
     const currentIndex = testOrder.indexOf(testMode)
     if (currentIndex < testOrder.length - 1) {

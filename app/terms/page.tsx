@@ -21,7 +21,7 @@ export default function Terms() {
             <h2 className="text-2xl font-bold text-brand-ink">Description of Service</h2>
             <p className="text-brand-muted">
               ScreenTest.io provides free online display testing tools including but not limited to: 
-              dead pixel detection, screen calibration, brightness testing, and other monitor diagnostic tools.
+              dead pixel checks, screen color checks, brightness testing, and other monitor diagnostic tools.
             </p>
           </section>
 
@@ -73,11 +73,9 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-brand-ink">Health and Safety</h2>
             <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
-              <p className="text-orange-900 font-semibold mb-2">⚠️ Photosensitive Seizure Warning</p>
+              <p className="text-orange-900 font-semibold mb-2">⚠️ Photosensitivity Notice</p>
               <p className="text-brand-muted text-sm">
-                Some tools (Pixel Fixer, certain tests) use rapidly flashing colors. If you have 
-                photosensitive epilepsy or seizure disorders, DO NOT use these tools. Stop immediately 
-                if you experience discomfort, dizziness, or headaches.
+                ScreenTest tools show solid colors and patterns, and none of them flashes rapidly. Colors change only when you act, or at most once per second in the burn-in tool, and fast key repeats are limited. Even so, full-screen color changes can bother some people. If you have photosensitive epilepsy or a seizure disorder, take care with full-screen color tools, and stop immediately if you experience discomfort, dizziness, or headaches.
               </p>
             </div>
           </section>
@@ -156,7 +154,7 @@ export default function Terms() {
             <p className="text-brand-ink text-sm">
               Use our tools responsibly and at your own risk. We provide them for free to help you test 
               your display, but we can't guarantee they'll catch every issue or that results are perfect. 
-              Don't use the flashing tools if you have epilepsy. Be nice, don't abuse the service, and 
+              Take care with full-screen color tools if you have epilepsy. Be nice, don't abuse the service, and 
               we're here to help!
             </p>
           </div>

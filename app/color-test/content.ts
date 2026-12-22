@@ -60,7 +60,7 @@ export const sections: Section[] = [
     ]
   },
   {
-    "h": "Common Color Accuracy Problems",
+    "h": "Common Color Problems You Can Spot",
     "table": {
       "head": [
         "What you notice",
@@ -111,8 +111,8 @@ export const sections: Section[] = [
 
 export const faqs: Faq[] = [
   [
-    "What is RGB color accuracy testing?",
-    "It checks how faithfully a screen shows red, green, blue and mixed colours. A visual test like this one finds obvious tint or defects. Accuracy figures require a hardware meter."
+    "What is an RGB color test?",
+    "It shows red, green, blue and mixed colours full screen so you can look for obvious tint, patches or defects by eye. It does not measure color accuracy; accuracy figures require a hardware meter."
   ],
   [
     "How do I know if my display has good color accuracy?",

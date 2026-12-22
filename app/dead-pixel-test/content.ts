@@ -62,7 +62,7 @@ export const sections: Section[] = [
     "h": "Can You Fix a Dead Pixel?",
     "p": [
       "Generally not. A pixel that stays dark usually needs a panel repair or replacement.",
-      "A pixel stuck on a colour is different: it sometimes recovers on its own or after rapid colour cycling. There is no dependable success rate, and it may return. The pixel fixer uses flashing colours, so read its warning first."
+      "A pixel stuck on a colour is different: it sometimes recovers on its own or after the colour is changed over it. There is no dependable success rate, and it may return. Our pixel fixer steps a colour patch over the spot and does not flash."
     ]
   },
   {

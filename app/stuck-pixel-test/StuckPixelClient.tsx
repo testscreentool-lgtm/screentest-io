@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import FieldControls from '../../components/FieldControls'
 import ToolPage, { primary } from '../../components/ToolPage'
 import Loupe from '../../components/Loupe'
@@ -19,7 +19,14 @@ export default function StuckPixelClient() {
   const [open, setOpen] = useState(false)
   const [index, setIndex] = useState(0)
   useFullscreenOverlay(open, () => setOpen(false))
-  const step = (by: number) => setIndex((i) => (i + by + colors.length) % colors.length)
+  const lastStep = useRef(0)
+  // at most 3 colour changes a second, even for a held or mashed key (WCAG 2.3.1)
+  const step = (by: number) => {
+    const t = performance.now()
+    if (t - lastStep.current < 340) return
+    lastStep.current = t
+    setIndex((i) => (i + by + colors.length) % colors.length)
+  }
 
   return (
     <>
@@ -57,7 +64,7 @@ export default function StuckPixelClient() {
         relatedHeading="Related Tools"
         related={[
           ['/dead-pixel-test', 'Check for dots that stay dark as well as lit ones.'],
-          ['/pixel-fixer', 'Try to unstick a lit pixel. Contains flashing light.'],
+          ['/pixel-fixer', 'Try to unstick a lit pixel with a colour patch you step yourself. No rapid flashing.'],
           ['/black-screen', 'Lit dots are easiest to see on pure black.'],
           ['/white-screen', 'Dark dots are easiest to see on pure white.'],
         ]}

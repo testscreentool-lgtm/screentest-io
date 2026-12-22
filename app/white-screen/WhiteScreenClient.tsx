@@ -40,7 +40,7 @@ export default function WhiteScreenClient() {
         related={[
           ['/black-screen', 'Find stuck pixels and backlight bleeding.'],
           ['/dead-pixel-test', 'Cycle through solid colors to look for dead and stuck pixels.'],
-          ['/pixel-fixer', 'Try to unstick a stuck pixel with rapid color flashing. Contains flashing light.'],
+          ['/pixel-fixer', 'Try to unstick a stuck pixel by stepping a colour patch over it. No rapid flashing.'],
         ]}
       >
         <button type="button" onClick={start} className={primary}>Start White Screen Test</button>

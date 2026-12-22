@@ -11,7 +11,7 @@ export const tools: { name: string; short: string; href: string; family: Family;
   { name: 'Color Test', short: 'Color Test', href: '/color-test', family: 'Light', description: 'Check RGB colors for tint and patches by eye.' },
   { name: 'Dead Pixel Test', short: 'Dead Pixel Test', href: '/dead-pixel-test', family: 'Pixels', description: 'Cycle solid colors to spot dead and stuck pixels.' },
   { name: 'Stuck Pixel Test', short: 'Stuck Pixel Test', href: '/stuck-pixel-test', family: 'Pixels', description: 'Step through solid colors to find pixels stuck on one color.' },
-  { name: 'Pixel Fixer', short: 'Pixel Fixer', href: '/pixel-fixer', family: 'Pixels', description: 'Attempt to revive stuck pixels with rapid color flashing.' },
+  { name: 'Pixel Fixer', short: 'Pixel Fixer', href: '/pixel-fixer', family: 'Pixels', description: 'Step a colour patch over a stuck pixel to try to revive it. No rapid flashing.' },
   { name: 'Refresh Rate Test', short: 'Refresh Rate Test', href: '/refresh-rate-test', family: 'Motion', description: 'Estimate the refresh rate your browser runs at.' },
   { name: 'Response Time Test', short: 'Response Time Test', href: '/response-time-test', family: 'Motion', description: 'Look for ghosting and motion blur.' },
   { name: 'Screen Resolution', short: 'Screen Resolution', href: '/screen-resolution', family: 'Setup', description: 'See your resolution and calculate pixel density.' },

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import FieldControls from '../../components/FieldControls'
 import ToolPage, { primary } from '../../components/ToolPage'
 import Loupe from '../../components/Loupe'
@@ -21,11 +21,14 @@ export default function DeadPixelTestClient() {
   const [isFullscreen, setIsFullscreen] = useState(false)
   useFullscreenOverlay(isFullscreen, () => setIsFullscreen(false))
 
+  const lastKey = useRef(0)
   // Arrow keys to cycle colors
   useEffect(() => {
     if (!isFullscreen) return
     
     const handleArrow = (e: KeyboardEvent) => {
+      // at most 3 colour changes a second, even for a held or mashed key (WCAG 2.3.1)
+      if (e.repeat) return
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         nextColor()
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
@@ -45,11 +48,14 @@ export default function DeadPixelTestClient() {
     setIsFullscreen(false)
   }
 
+  const gated = () => { const t = performance.now(); if (t - lastKey.current < 340) return false; lastKey.current = t; return true }
   const nextColor = () => {
+    if (!gated()) return
     setCurrentColorIndex((prev) => (prev + 1) % colors.length)
   }
 
   const previousColor = () => {
+    if (!gated()) return
     setCurrentColorIndex((prev) => (prev - 1 + colors.length) % colors.length)
   }
 
@@ -90,7 +96,7 @@ export default function DeadPixelTestClient() {
         cta={{ heading: 'Test Your Display Now', text: 'Free visual test for monitors, laptops and phones. Run it while you can still return the screen.', label: 'Start Dead Pixel Test', onClick: () => enterFullscreen() }}
         relatedHeading="Related Screen Testing Tools"
         related={[
-          ['/pixel-fixer', 'Try to unstick a stuck pixel (not a dead one) with color cycling. Contains flashing light.'],
+          ['/pixel-fixer', 'Try to unstick a stuck pixel (not a dead one) by stepping a colour patch over it. No rapid flashing.'],
           ['/monitor-test', 'A series of full-screen patterns for checking colors, gray levels and uniformity by eye.'],
           ['/black-screen', 'Pure black full screen to look for bright stuck pixels and backlight bleed.'],
         ]}

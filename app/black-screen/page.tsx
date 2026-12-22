@@ -36,7 +36,7 @@ const howToSchema = {
       {
         "@type": "HowToStep",
         "name": "Eliminate lighting",
-        "text": "Turn off all room lights to create complete darkness for accurate defect detection.",
+        "text": "Turn off all room lights to create complete darkness so defects are easier to see.",
         "position": 2
       },
       {

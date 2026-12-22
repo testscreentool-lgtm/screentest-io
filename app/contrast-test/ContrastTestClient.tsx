@@ -18,7 +18,7 @@ export default function ContrastTestClient() {
     'black-white': { name: 'Black & White Blocks', desc: 'Compare pure black and white' },
     'gray-scale': { name: 'Gray Scale Ramp', desc: 'Verify shadow and highlight detail' },
     'checkerboard': { name: 'Checkerboard Pattern', desc: 'Test local contrast and uniformity' },
-    'gradient': { name: 'Smooth Gradient', desc: 'Check for banding and gamma accuracy' },
+    'gradient': { name: 'Smooth Gradient', desc: 'Look for banding and uneven steps' },
     'gamma': { name: 'Gamma 2.2 Test', desc: 'Rough visual gamma check' }
   }
 

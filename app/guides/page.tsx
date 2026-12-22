@@ -20,10 +20,10 @@ export default function GuidesPage() {
       category: 'Troubleshooting'
     },
     {
-      title: 'Monitor Color Calibration',
+      title: 'Monitor Color Check by Eye',
       href: '/color-test',
       description: 'Check full-screen colors by eye for tint and patches, and learn what needs a colorimeter.',
-      category: 'Calibration'
+      category: 'Color'
     },
     {
       title: 'Complete Monitor Testing Suite',

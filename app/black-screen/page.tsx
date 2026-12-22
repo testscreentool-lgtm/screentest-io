@@ -3,6 +3,7 @@ import BlackScreenClient from './BlackScreenClient'
 import { faqSchema as buildFaqSchema } from '../../components/Article'
 import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
+import { appSchema } from '../../components/appSchema'
 
 export const metadata = pageMeta('/black-screen', "Black Screen Test: Full Screen Online", "Show a pure black full screen to check backlight bleed, OLED uniformity and bright stuck pixels. Free, instant, no download.")
 
@@ -68,6 +69,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema('/black-screen')) }} />
       <script
         id="black-screen-schema-1"
         type="application/ld+json"

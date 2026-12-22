@@ -28,6 +28,10 @@ export const sections: Section[] = [
     ]
   },
   {
+    "h": "Burn-in Test: How to Check, and Can It Be Fixed?",
+    "p": ["To check for burn-in, show a solid gray or white full screen and look for faint shapes of a taskbar, logo or HUD. If the shapes fade after the screen has rested, it was image retention. If they stay, it is likely burn-in.","Worn OLED pixels generally cannot be restored. Some devices offer a panel care or refresh routine in the settings menu, which you can use as the manual describes. Videos and apps that promise a screen burn-in fix do not repair worn pixels."]
+  },
+  {
     "h": "Does the Warranty Cover Burn-in?",
     "p": [
       "Some manufacturers cover it on some models and many exclude it. Check the written warranty for your device before relying on it."
@@ -36,6 +40,7 @@ export const sections: Section[] = [
 ]
 
 export const faqs: Faq[] = [
+  ["Can screen burn-in be fixed?", "Permanent OLED burn-in generally cannot be reversed. Temporary image retention fades with rest. Use your device’s own panel care routine if it has one, and check the warranty."],
   [
     "What causes OLED burn-in?",
     "Uneven wear: pixels showing the same bright, static content for long periods age faster than the rest."

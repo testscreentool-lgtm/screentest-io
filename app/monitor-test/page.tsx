@@ -3,6 +3,7 @@ import MonitorTestClient from './MonitorTestClient'
 import { faqSchema as buildFaqSchema } from '../../components/Article'
 import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
+import { appSchema } from '../../components/appSchema'
 
 // P2 FIX: Removed "2025" from title
 export const metadata = pageMeta('/monitor-test', "Monitor Test: Complete 8-in-1 Display Testing Suite", "Check a new or used monitor step by step: pixels, backlight, color, sharpness and motion. Free online monitor test.")
@@ -17,6 +18,7 @@ export default function MonitorTestPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema('/monitor-test')) }} />
       <MonitorTestClient />
     </>
   )

@@ -84,6 +84,7 @@ export const sections: Section[] = [
 ]
 
 export const faqs: Faq[] = [
+  ["Is this a monitor latency test?", "No. It shows a moving pattern so you can judge ghosting by eye. Input latency and response time in milliseconds need dedicated measuring equipment."],
   [
     "What is monitor response time and why does it matter?",
     "It is the time a pixel takes to change. Slow changes cause trails behind moving objects, which matters most in fast games."

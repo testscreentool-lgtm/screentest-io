@@ -23,6 +23,7 @@ export const sections: Section[] = [
   },
   {
     "h": "Which Cable Supports High Refresh Rates?",
+    "sources": [["HDMI Licensing Administrator","https://www.hdmi.org/"],["VESA, publisher of DisplayPort","https://vesa.org/"]],
     "table": {
       "head": [
         "Connection",
@@ -146,6 +147,7 @@ export const sections: Section[] = [
 ]
 
 export const faqs: Faq[] = [
+  ["Is this a monitor hertz test or an FPS test?", "It is a monitor hertz test. It estimates how many frames your browser draws per second, which usually matches the refresh rate. It is not a game FPS test: games can run below or above the refresh rate."],
   [
     "How do I test my monitor’s refresh rate?",
     "Keep this tab visible, start the test and wait a few seconds for the number to settle. It reports how often the browser draws frames."

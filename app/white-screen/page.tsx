@@ -2,6 +2,7 @@ import WhiteScreenClient from "./WhiteScreenClient"
 import { faqSchema as buildFaqSchema } from '../../components/Article'
 import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
+import { appSchema } from '../../components/appSchema'
 
 export const metadata = pageMeta('/white-screen', "White Screen Test: Detect Dark Dead Pixels | Free Tool", "Show a pure white full screen to spot dark pixels, dirt and uneven backlight on monitors, phones and TVs. Free and instant.")
 
@@ -18,6 +19,7 @@ export default function WhiteScreenPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema('/white-screen')) }} />
       <WhiteScreenClient />
     </>
   )

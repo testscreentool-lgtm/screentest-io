@@ -2,6 +2,7 @@ import ContrastTestClient from "./ContrastTestClient"
 import { faqSchema as buildFaqSchema } from '../../components/Article'
 import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
+import { appSchema } from '../../components/appSchema'
 
 export const metadata = pageMeta('/contrast-test', "Contrast Test: Monitor Contrast Ratio & Gamma Testing", "Check black levels, gray steps and gamma with free test patterns. See what good contrast looks like on IPS, VA and OLED.")
 
@@ -18,6 +19,7 @@ export default function ContrastTestPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contrasttestSchema0) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema('/contrast-test')) }} />
       <ContrastTestClient />
     </>
   )

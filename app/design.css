@@ -298,3 +298,7 @@ table.diag{min-width:0;font-size:15px}table.diag td:first-child{font-weight:700;
 .stats dt{min-height:34px;display:flex;align-items:center}
 /* tap targets of at least 24px for stand-alone links */
 .crumb a,.st a[href^="mailto:"]{display:inline-block;padding:4px 0}
+
+/* outbound source links under a section: visible as links */
+.edb .srcs{font-size:14px}
+.edb .srcs a{text-decoration:underline;text-underline-offset:3px}

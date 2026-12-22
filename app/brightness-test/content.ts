@@ -27,6 +27,7 @@ export const sections: Section[] = [
   },
   {
     "h": "Understanding DisplayHDR Certifications",
+    "sources": [["VESA DisplayHDR (displayhdr.org)","https://displayhdr.org/"]],
     "p": [
       "DisplayHDR is a certification programme from VESA. The number in the tier name, such as 400, 600 or 1000, refers to the peak luminance in nits that the tier is built around. Higher tiers also set stricter requirements for the backlight or panel.",
       "A certification does not guarantee how good HDR will look to you. Local dimming, contrast and the content itself matter too. This page cannot verify HDR performance or certification."

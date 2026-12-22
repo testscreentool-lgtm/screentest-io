@@ -2,6 +2,10 @@ import type { Faq, Section } from '../../components/Article'
 
 export const sections: Section[] = [
   {
+    "h": "What Is a Dead Pixel?",
+    "p": ["A dead pixel is a pixel that does not light up, so it shows as a small black dot on every colour. It differs from a stuck pixel, which stays lit in one colour, and from dust, which sits on the surface and wipes away.","It is usually a manufacturing or wear fault in the panel, and it generally cannot be repaired."]
+  },
+  {
     "h": "How Do I Know If I Have a Dead Pixel?",
     "p": [
       "A dead pixel appears as a tiny dark dot that stays in exactly the same place on every bright colour. Cycle through the solid colours in full screen and look for dots that never change."
@@ -52,7 +56,12 @@ export const sections: Section[] = [
     ]
   },
   {
+    "h": "Dead Pixel Test on a Phone, iPhone, Android or Laptop",
+    "p": ["The test runs in the browser, so a phone, tablet or laptop is checked the same way: clean the screen, turn off automatic brightness, open the test and step through the colours. Some mobile browsers keep part of their address bar visible instead of going fully full screen, so look at the whole panel and note any edge the page does not cover."]
+  },
+  {
     "h": "How Many Dead Pixels Are Acceptable?",
+    "sources": [["ISO catalogue (search “ISO 9241-307”)","https://www.iso.org/"]],
     "p": [
       "There is no single rule. Each manufacturer and seller sets its own policy, which can differ by model and by where the pixel is.",
       "Some manufacturers refer to the pixel fault classes in ISO 9241-307, which replaced the older ISO 13406-2. Read the warranty for your exact model. During a seller’s return period you may be able to return a screen for reasons the manufacturer warranty would not cover."
@@ -90,6 +99,7 @@ export const sections: Section[] = [
 ]
 
 export const faqs: Faq[] = [
+  ["What is a dead pixel?", "A pixel that never lights up, so it appears as a small black dot on every colour. It differs from a stuck pixel, which stays lit, and from dust, which wipes off."],
   [
     "How do I know if I have a dead pixel?",
     "Show solid colours in full screen. A dead pixel stays dark in the same spot on all of them. Clean the screen first so dust is not mistaken for one."

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { pageMeta } from '../../components/pageMeta'
-import { ToolIcon } from '../../components/tools'
+import { ToolIcon, tools } from '../../components/tools'
 
 export const metadata = pageMeta('/guides', "Display Testing Guides & Articles", "Short guides to dead pixels, color, refresh rate and OLED burn-in, each linked to the matching free tool.")
 
@@ -63,7 +63,11 @@ export default function GuidesPage() {
           </li>
         ))}
       </ul>
-      <p className="mt-8"><Link href="/" className="font-semibold text-brand-blue underline">View all tools</Link></p>
+      <h2 className="mt-10 text-xl font-bold">All {tools.length} tests</h2>
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+        {tools.map((t) => <li key={t.href}><Link href={t.href} className="inline-block py-1 font-semibold text-brand-blue underline">{t.name}</Link></li>)}
+      </ul>
+      <p className="mt-6"><Link href="/" className="font-semibold text-brand-blue underline">View all tools</Link></p>
     </div>
   )
 }

@@ -110,6 +110,8 @@ export const sections: Section[] = [
 ]
 
 export const faqs: Faq[] = [
+  ["How do I calibrate colors on Windows, a Mac or a TV?", "Windows and macOS include built-in calibration assistants (in Windows, search for “Calibrate display color”), and TVs have picture-mode and white-balance settings in the menu. These adjust by eye. For a measured result, use a hardware colorimeter."],
+  ["Can I use this as a TV color test?", "Yes. Open the page in the TV browser or connect a laptop. TV picture modes change colours strongly, so note which mode you used. The patterns are for checking by eye and do not calibrate the TV."],
   [
     "What is an RGB color test?",
     "It shows red, green, blue and mixed colours full screen so you can look for obvious tint, patches or defects by eye. It does not measure color accuracy; accuracy figures require a hardware meter."

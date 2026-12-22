@@ -59,6 +59,14 @@ export const sections: Section[] = [
     ]
   },
   {
+    "h": "Using a Full, Plain Black Screen for Other Jobs",
+    "p": ["The test fills the display with pure black (#000000), so it also works as a blank black screen in full screen, for example as a dark backdrop or to rest your eyes in a dark room.","On an OLED panel black pixels are switched off, so a black screen uses little power. On an LCD the backlight stays on."]
+  },
+  {
+    "h": "Can Backlight Bleed Be Fixed?",
+    "p": ["Backlight bleed is light leaking at the edges or corners of an LCD in a dark room. Software cannot repair it. Some bleed is common, and it looks stronger at high brightness and in photos than in person.","Check the picture mode and lower the brightness first. Do not press on the bezel, which can damage the panel. If the bleed is severe, use the seller’s return period or the manufacturer’s warranty, and keep a photo of what you see."]
+  },
+  {
     "h": "What a Browser Test Can and Cannot Tell You",
     "p": [
       "This page shows solid black and you judge the result by eye. It does not measure black level, contrast ratio or light leakage. That needs a light meter or colorimeter. A photo of the screen often exaggerates glow, so compare what you see in person.",
@@ -68,6 +76,7 @@ export const sections: Section[] = [
 ]
 
 export const faqs: Faq[] = [
+  ["How do I fix backlight bleed?", "You cannot fix it with software. Lower the brightness, check the picture mode, and avoid pressing on the frame. If it is severe on a new screen, use the return period or warranty."],
   [
     "How long should I run a black screen test to detect dead pixels?",
     "Long enough to scan every part of the screen, usually a minute or two. Note that black reveals lit (stuck or hot) pixels. Dead pixels stay dark, so look for them on a white screen."

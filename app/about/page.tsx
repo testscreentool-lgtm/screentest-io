@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { pageMeta } from '../../components/pageMeta'
-export const metadata = pageMeta('/about', "About ScreenTest.io – Free Monitor & Display Testing Tools", "Who runs ScreenTest.io, how the display tests work, what they can and cannot tell you, and how to reach us.")
+export const metadata = pageMeta('/about', "About ScreenTest.io – Free Monitor & Display Testing Tools", "How the ScreenTest.io display tests work, what they can and cannot tell you, and how to report a mistake or contact us.")
 export default function About() {
   return (
     <div className="min-h-screen">
@@ -65,6 +65,17 @@ export default function About() {
             </p>
             <p className="text-brand-muted leading-relaxed">
               If something on a page is wrong or unclear, please tell us through the <Link href="/contact" className="text-brand-blue underline">contact page</Link>.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-brand-line p-6 md:p-8 my-8">
+            <h2 className="text-3xl font-bold text-brand-ink mb-4">Sources and Corrections</h2>
+            <p className="text-brand-muted leading-relaxed mb-4">
+              The pages are practical how-to checks, not laboratory reviews, and they do not publish measurements or product ratings.
+              Where a page names a standard or certification, it links to the organisation that publishes it. Page text was last updated in December 2026.
+            </p>
+            <p className="text-brand-muted leading-relaxed">
+              If a statement is wrong or out of date, <Link href="/contact" className="text-brand-blue underline">tell us</Link> and we will correct it.
             </p>
           </div>
 

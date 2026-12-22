@@ -3,6 +3,7 @@ import BurnInPreventionClient from './BurnInPreventionClient'
 import { faqSchema as buildFaqSchema } from '../../components/Article'
 import { faqs } from './content'
 import { pageMeta } from '../../components/pageMeta'
+import { appSchema } from '../../components/appSchema'
 
 // P3 FIX: Added twitter metadata (was missing)
 export const metadata = pageMeta('/burn-in-prevention', "Burn-in Prevention for OLED Screens | Free Screensaver Tool", "Moving screensaver pattern and practical settings for OLED screens. It cannot guarantee protection or reverse existing burn-in.")
@@ -20,6 +21,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema('/burn-in-prevention')) }} />
       <BurnInPreventionClient />
     </>
   )

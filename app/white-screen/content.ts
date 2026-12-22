@@ -73,6 +73,11 @@ export const sections: Section[] = [
     ]
   },
   {
+    "h": "Using a White Screen Online as a Light, Backdrop or Tracing Surface",
+    "p": ["This page fills the screen with pure white, so it also works as a simple blank white screen online for other jobs. It is a plain white display, not a calibrated light source."],
+    "list": ["As a light: raise the brightness for a soft fill light on a video call or a small photo. Brightness and tint vary by display, so check the result on camera. A phone screen is much dimmer than a torch and uses battery quickly.","With a projector: send this page to the projector to check for dust spots, uneven brightness and colour tint across the image. A white screen for a projector shows the whole optical path, not only the display.","At 4K or any native resolution: set the display to its native resolution first, then start the test. The white fills the screen at that resolution.","For tracing: lay thin paper on a clean, flat screen and press lightly, because pressure can mark a panel.","On a Mac, Windows PC, phone or TV: no app is needed. Open the page in the browser and start the test."]
+  },
+  {
     "h": "Common White Screen Defects",
     "table": {
       "head": [
@@ -142,6 +147,7 @@ export const sections: Section[] = [
 ]
 
 export const faqs: Faq[] = [
+  ["Can I use a white screen as a light?", "Yes, as a soft fill light for a short time. Raise the brightness and check how it looks on camera. It is much weaker than a real lamp, and a very bright screen uses battery and warms the display."],
   [
     "How long should I run a white screen test?",
     "Usually a minute or two, or as long as it takes to check each area of the screen carefully."

@@ -33,7 +33,7 @@ export const sections: Section[] = [
     ],
   },
 {
-  h: 'What to Do After You Find One',
+  h: 'How to Fix a Stuck Pixel: What to Do After You Find One',
   list: [
     'Mark down the position and the colors it shows against.',
     'If the screen is new, check the seller’s return deadline before trying anything else.',
@@ -45,6 +45,7 @@ export const sections: Section[] = [
 ]
 
 export const faqs: Faq[] = [
+  ["How do I fix a stuck pixel?", "There is no guaranteed fix. Rule out dust, wait a few days, and you can step a colour patch over the spot with our pixel fixer. Do not press on the panel. If the screen is new, use the return period or warranty."],
   ['How do I check for a stuck pixel?', 'Show black, red, green, blue and white in full screen and look for a dot that stays the same colour when the background changes.'],
   ['Can a stuck pixel be fixed?', 'Sometimes it recovers, with or without colour cycling software. There is no guaranteed method.'],
   ['Should I press on a stuck pixel?', 'We do not recommend it. Pressure can damage the panel and may void the warranty.'],

@@ -53,6 +53,10 @@ export const sections: Section[] = [
     ]
   },
   {
+    "h": "Gaming and 4K Monitor Test Notes",
+    "p": ["For a gaming monitor test, run the refresh rate test and the response time test after the basic patterns. For a 4K monitor test, set the display to its native 3840 × 2160 resolution first, then run each pattern.","This page does not play a full moving-object motion test. The response time test shows a moving pattern so you can look for ghosting by eye."]
+  },
+  {
     "h": "Limits of an Online Monitor Test",
     "p": [
       "These patterns help you find visible faults. They do not measure brightness, contrast, colour accuracy or response time in milliseconds, and they cannot detect faults in cables or hardware by themselves."

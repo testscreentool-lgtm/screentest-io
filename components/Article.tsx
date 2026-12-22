@@ -9,6 +9,7 @@ export type Section = {
   list?: string[]
   table?: { head: string[]; rows: string[][] }
   after?: string[]
+  sources?: [label: string, href: string][]
 }
 
 export const faqSchema = (faqs: Faq[]) => ({
@@ -75,6 +76,7 @@ export default function Article({ sections, faqs, inject }: { sections: Section[
               {s.list && <ol className={`steps2 ${s.list.length > 4 ? 'rail' : 'grid4'}`}>{s.list.map((t) => <li key={t}>{t}</li>)}</ol>}
               {s.table && (s.table.head.length === 2 && /^use$/i.test(s.table.head[1]) ? <Choices s={s} /> : <Table s={s} />)}
               {s.after?.map((t) => <p key={t}>{t}</p>)}
+              {s.sources && <p className="srcs">Sources: {s.sources.map(([l, u], k) => <span key={u}>{k > 0 && ', '}<a href={u} rel="noopener noreferrer">{l}</a></span>)}</p>}
             </div>
           </Reveal>
           {inject && inject.after === i + 1 && inject.node}

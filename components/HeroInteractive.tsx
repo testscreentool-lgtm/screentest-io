@@ -53,7 +53,7 @@ export default function HeroInteractive() {
       <div className="copy">
         <p className="eyebrow rise" style={{ '--d': 0 } as React.CSSProperties}><i className="pulse" aria-hidden="true" />13 free display tools</p>
         <h1 className="rise" style={{ '--d': 1 } as React.CSSProperties}><span>Free <em className="gb">screen test</em></span> <span>for <em className="gt">your display</em></span></h1>
-        <p className="lead rise" style={{ '--d': 2 } as React.CSSProperties}>Free online tools to test monitors, laptops, phones and TVs for dead pixels and display defects.</p>
+        <p className="lead rise" style={{ '--d': 2 } as React.CSSProperties}>Free online display test for monitors, laptops, phones and TVs: check your screen for dead pixels, tint and other defects.</p>
         <div className="actions rise" style={{ '--d': 3 } as React.CSSProperties}>
           <button className="btn solid" type="button" onClick={() => setOpen(true)}>Fill my screen<span className="sheen" aria-hidden="true" /></button>
           <Link className="btn" href="/monitor-test">Run the monitor test</Link>

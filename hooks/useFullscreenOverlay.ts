@@ -33,7 +33,7 @@ export function useFullscreenOverlay(open: boolean, close: () => void) {
       if (e.key === 'Escape') closeRef.current()
       if (e.key !== 'Tab' || !overlay) return
       e.preventDefault()
-      const items = Array.from(overlay.querySelectorAll<HTMLElement>('button, a[href], input, select'))
+      const items = Array.from(overlay.querySelectorAll<HTMLElement>('button, a[href], input, select, [tabindex="0"]'))
       if (!items.length) return
       const i = items.indexOf(document.activeElement as HTMLElement)
       items[i < 0 ? (e.shiftKey ? items.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus()

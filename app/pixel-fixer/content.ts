@@ -53,7 +53,7 @@ export const faqs: Faq[] = [
   ],
   [
     "Will stuck pixels spread across my screen?",
-    "A single stuck pixel does not spread. If more appear over time, contact the manufacturer because the panel may be faulty."
+    "A stuck pixel does not normally spread. If more appear over time, contact the manufacturer because the panel may be faulty."
   ],
   [
     "Should I try the pressure method to fix stuck pixels?",

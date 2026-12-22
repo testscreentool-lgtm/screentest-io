@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { pageMeta } from '../../components/pageMeta'
+import { EMAIL_CONFIRMED, Mail } from '../../components/siteContact'
 export const metadata = pageMeta('/about', "About ScreenTest.io – Free Monitor & Display Testing Tools", "How the ScreenTest.io display tests work, what they can and cannot tell you, and how to report a mistake or contact us.")
 export default function About() {
   return (
@@ -75,7 +76,7 @@ export default function About() {
               Where a page names a standard or certification, it links to the organisation that publishes it. Page text was last updated in December 2026.
             </p>
             <p className="text-brand-muted leading-relaxed">
-              If a statement is wrong or out of date, <Link href="/contact" className="text-brand-blue underline">tell us</Link> and we will correct it.
+              If a statement is wrong or out of date, <Link href="/contact" className="text-brand-blue underline">tell us</Link>{EMAIL_CONFIRMED && <> at <Mail className="text-brand-blue underline" /></>} and we will correct it.
             </p>
           </div>
 

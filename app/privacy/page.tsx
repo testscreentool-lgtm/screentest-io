@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import { pageMeta } from '../../components/pageMeta'
+import { EMAIL_CONFIRMED, Mail } from '../../components/siteContact'
 export const metadata = pageMeta('/privacy', "Privacy Policy", "What ScreenTest.io collects, which services it uses and the choices you have.")
 
 export default function Privacy() {
@@ -61,10 +63,7 @@ export default function Privacy() {
           <section>
             <h2 className="text-2xl font-bold text-brand-ink">Contact Us</h2>
             <p className="text-brand-muted">
-              Questions about privacy? Email us at{' '}
-              <a href="mailto:privacy@screentest.io" className="text-brand-blue hover:underline font-semibold">
-                privacy@screentest.io
-              </a>
+              {EMAIL_CONFIRMED ? <>Questions about privacy? Email us at{' '}<Mail className="text-brand-blue hover:underline font-semibold" /></> : <>Questions about privacy? Our contact email address is being set up and will be listed on the <Link href="/contact" className="text-brand-blue underline">contact page</Link> when it is working.</>}
             </p>
           </section>
         </div>

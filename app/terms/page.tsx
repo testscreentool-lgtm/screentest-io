@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import { pageMeta } from '../../components/pageMeta'
+import { EMAIL_CONFIRMED, Mail } from '../../components/siteContact'
 export const metadata = pageMeta('/terms', "Terms of Service", "Terms for using the free ScreenTest.io display testing tools, including health and safety notes.")
 
 export default function Terms() {
@@ -6,7 +8,7 @@ export default function Terms() {
     <div className="min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h1 className="text-3xl sm:text-[38px] font-extrabold mb-6"><em className="gr">Terms</em> of Service</h1>
-        <p className="text-brand-muted mb-8">Last updated: January 2026</p>
+        <p className="text-brand-muted mb-8">Last updated: December 2026</p>
         
         <div className="prose prose-lg max-w-none space-y-8 bg-white rounded-2xl border border-brand-line p-8">
           <section>
@@ -86,7 +88,7 @@ export default function Terms() {
               Our tools can help identify display defects, but they:
             </p>
             <ul className="list-disc pl-6 text-brand-muted space-y-2">
-              <li>Do not void manufacturer warranties</li>
+              <li>Remember that we cannot speak for any manufacturer's warranty terms; check yours before pressing on a panel</li>
               <li>Are informational tools only</li>
               <li>Cannot diagnose all hardware issues</li>
               <li>Should not replace professional testing</li>
@@ -142,10 +144,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-brand-ink">Contact</h2>
             <p className="text-brand-muted">
-              Questions about these Terms? Contact us at{' '}
-              <a href="mailto:legal@screentest.io" className="text-brand-blue hover:underline font-semibold">
-                legal@screentest.io
-              </a>
+              {EMAIL_CONFIRMED ? <>Questions about these Terms? Contact us at{' '}<Mail className="text-brand-blue hover:underline font-semibold" /></> : <>Questions about these Terms? Use the details on the <Link href="/contact" className="text-brand-blue underline">contact page</Link>, which will list our email address when it is working.</>}
             </p>
           </section>
 

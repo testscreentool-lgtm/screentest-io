@@ -44,7 +44,9 @@ export default function HeroInteractive() {
   }, [cur, open])
   useEffect(() => {
     if (!open) return
-    const k = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') set(cur + 1); if (e.key === 'ArrowLeft') set(cur - 1) }
+    let last = 0
+    // WCAG 2.3.1: at most 3 changes a second, and held keys do not repeat
+    const k = (e: KeyboardEvent) => { if (e.repeat || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const t = Date.now(); if (t - last < 340) return; last = t; set(cur + (e.key === 'ArrowRight' ? 1 : -1)) }
     addEventListener('keydown', k); return () => removeEventListener('keydown', k)
   }, [open, cur, set])
 

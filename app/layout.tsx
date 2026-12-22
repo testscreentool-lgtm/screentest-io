@@ -2,6 +2,7 @@
 // Root layout with navigation menu, SEO, Fonts, and Correct Schema
 
 import type { Metadata } from 'next'
+import { contactPoint } from '../components/siteContact'
 import { Inter } from 'next/font/google'
 import localFont from 'next/font/local'
 import './globals.css'
@@ -108,6 +109,7 @@ const schemaGraph = {
       description:
         "Free browser-based display testing tools for monitors, TVs, and mobile devices.",
       // sameAs removed: no verified social profiles exist yet
+      ...(contactPoint ? { contactPoint } : {}),
     },
     {
       "@type": "WebSite",

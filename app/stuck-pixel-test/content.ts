@@ -23,7 +23,7 @@ export const sections: Section[] = [
       head: ['What you see', 'Likely cause', 'What to try'],
       rows: [
         ['Red, green or blue dot on black', 'Stuck sub-pixel', 'Pixel fixer, or check the warranty'],
-        ['White dot on black', 'Hot pixel', 'Check the warranty'],
+        ['White dot on black', 'Bright (all sub-pixels lit) pixel', 'Check the warranty'],
         ['Dark dot on white and other bright colours', 'Dead pixel', 'Check the warranty; software is unlikely to help'],
         ['Speck that disappears when wiped', 'Dust or dirt', 'Clean the screen'],
       ],

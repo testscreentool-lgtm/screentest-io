@@ -3,7 +3,7 @@ import type { Faq, Section } from '../../components/Article'
 export const sections: Section[] = [
   {
     "h": "What Is a Dead Pixel?",
-    "p": ["A dead pixel is a pixel that does not light up, so it shows as a small black dot on every colour. It differs from a stuck pixel, which stays lit in one colour, and from dust, which sits on the surface and wipes away.","It is usually a manufacturing or wear fault in the panel, and it generally cannot be repaired."]
+    "p": ["A dead pixel is a pixel that does not light up, so it shows as a small black dot on every bright colour. It differs from a stuck pixel, which stays lit in one colour, and from dust, which sits on the surface and wipes away.","It is usually a manufacturing or wear fault in the panel, and it generally cannot be repaired."]
   },
   {
     "h": "How Do I Know If I Have a Dead Pixel?",
@@ -99,7 +99,7 @@ export const sections: Section[] = [
 ]
 
 export const faqs: Faq[] = [
-  ["What is a dead pixel?", "A pixel that never lights up, so it appears as a small black dot on every colour. It differs from a stuck pixel, which stays lit, and from dust, which wipes off."],
+  ["What is a dead pixel?", "A pixel that never lights up, so it appears as a small black dot on every bright colour. It differs from a stuck pixel, which stays lit, and from dust, which wipes off."],
   [
     "How do I know if I have a dead pixel?",
     "Show solid colours in full screen. A dead pixel stays dark in the same spot on all of them. Clean the screen first so dust is not mistaken for one."
@@ -118,7 +118,7 @@ export const faqs: Faq[] = [
   ],
   [
     "What’s the difference between dead and stuck pixels?",
-    "A dead pixel stays dark. A stuck pixel stays lit in one colour. A hot pixel stays white."
+    "A dead pixel stays dark. A stuck pixel stays lit in one colour. A stuck pixel with all its sub-pixels lit looks white (sometimes called a hot or bright pixel)."
   ],
   [
     "Will my warranty cover dead pixels?",

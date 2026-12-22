@@ -26,7 +26,7 @@ const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "How to Run a Black Screen Test",
-    "description": "Step-by-step guide to test your display for dead pixels and backlight bleeding using a black screen test.",
+    "description": "Step-by-step guide to check your display for stuck (always-lit) pixels and backlight bleed using a black screen test.",
     "step": [
       {
         "@type": "HowToStep",
@@ -43,13 +43,13 @@ const howToSchema = {
       {
         "@type": "HowToStep",
         "name": "Scan the screen",
-        "text": "Systematically scan your screen from corner to corner, looking for bright spots (stuck or hot pixels) or edge glow (backlight bleeding).",
+        "text": "Scan the corners and edges, then work through the centre in rows, looking for bright spots (stuck or hot pixels) or edge glow (backlight bleeding).",
         "position": 3
       },
       {
         "@type": "HowToStep",
-        "name": "Check center area",
-        "text": "Focus on the center third of the screen where defects have the highest impact on daily use.",
+        "name": "Work through the centre",
+        "text": "Move through the middle of the screen in rows so no area is skipped.",
         "position": 4
       },
       {

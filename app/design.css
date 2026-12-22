@@ -5,7 +5,7 @@ html{scroll-behavior:smooth;scroll-padding-top:128px}
 .st h1,.st h2,.st h3{letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
 :root{
   --bg:#f6f8fc;--paper:#fff;--ink:#121826;--muted:#4c556b;--line:#dce1ea;
-  --blue:#2446d8;--teal:#0a726d;--teal-l:#12a5a0;--rasp:#b02a55;--gold:#a67608;--gold-l:#d9a43a;--stage:#121315;
+  --blue:#2446d8;--teal:#0a726d;--teal-l:#12a5a0;--rasp:#b02a55;--gold:#8a6205;--gold-l:#d9a43a;--stage:#121315;
   --display:var(--font-display),var(--font-inter),system-ui,sans-serif;
   /* MANZEVO glass-panel, re-tuned for a light ground */
   --panel-border:linear-gradient(135deg,var(--blue) 0%,rgba(18,165,160,.35) 40%,rgba(217,164,58,.4) 62%,var(--gold-l) 100%);
@@ -85,7 +85,7 @@ h1 span{display:block;white-space:nowrap}
 .tools{padding:84px 0 40px}
 .sechead{max-width:60ch;margin-bottom:48px}.sechead p:last-child{color:var(--muted);margin-top:14px;font-size:17px}
 .family{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;padding:36px 0 44px;border-top:1px solid var(--line)}
-.fhead .num{font:600 13px var(--display);letter-spacing:.2em;color:var(--teal-l)}
+.fhead .num{font:600 13px var(--display);letter-spacing:.2em;color:var(--teal)}
 .fhead h2{font-size:clamp(30px,3vw,40px);margin:12px 0 10px}.fhead p{color:var(--muted);font-size:15px;max-width:24ch}
 .family ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px;perspective:900px}
 /* MANZEVO GlowCard: cursor-following glow, accent border on hover, small tilt */
@@ -209,7 +209,7 @@ td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;color:#
 .toc a:hover{background:#fff;color:var(--ink)}.toc a[aria-current=true]{background:var(--ink);color:#fff}
 .ed{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 36px;padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:130px}
 .edh{align-self:start;position:sticky;top:130px}
-.edh .num{font:600 12px var(--display);letter-spacing:.2em;color:var(--teal-l)}
+.edh .num{font:600 12px var(--display);letter-spacing:.2em;color:var(--teal)}
 .kick{font:600 11px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:6px 0 10px}
 .ed h2,.lim h2{font-size:clamp(21px,2vw,26px);line-height:1.12;letter-spacing:-.025em;font-weight:800}
 .edb p{color:#363d51;margin-bottom:12px;max-width:68ch}
@@ -296,3 +296,5 @@ table.diag{min-width:0;font-size:15px}table.diag td:first-child{font-weight:700;
 @media (max-width:1000px){.top .mainlinks{display:none}.top .brand{margin-right:auto}}
 .stats dt b.px{font:600 clamp(20px,2.2vw,28px)/1 var(--display);letter-spacing:.02em;background:linear-gradient(95deg,#7cebdf,#f6dc9c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats dt{min-height:34px;display:flex;align-items:center}
+/* tap targets of at least 24px for stand-alone links */
+.crumb a,.st a[href^="mailto:"]{display:inline-block;padding:4px 0}
